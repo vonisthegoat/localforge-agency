@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview Your Site | LocalForge Web &amp; AI</title>
+    <meta name="description" content="Enter your business name, trade, and city to preview a LocalForge website instantly." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="flow-page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text"><strong>LocalForge</strong><small>Instant preview</small></span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="/">Home</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/order">Order</a>
+        </nav>
+        <a class="btn btn-small" href="/order">Order Now</a>
+      </div>
+    </header>
+
+    <main class="flow-main">
+      <section class="wrap demo-setup" id="demo-setup">
+        <p class="eyebrow">Instant custom demo</p>
+        <h1>Preview your site in seconds</h1>
+        <p>Enter the business details. We’ll show a live homepage with click-to-call, services, reviews, and a quote form.</p>
+        <form class="form-card" id="preview-form" novalidate>
+          <div class="field">
+            <label for="name">Business Name</label>
+            <input id="name" name="name" required maxlength="120" />
+            <p class="field-error" data-error-for="name"></p>
+          </div>
+          <div class="field">
+            <label for="trade">Trade</label>
+            <select id="trade" name="trade" required>
+              <option value="">Choose a trade</option>
+              <option value="roofing">Roofing</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="landscaping">Lawn Care / Landscaping</option>
+              <option value="tree">Tree Service</option>
+              <option value="concrete">Concrete / Remodeling</option>
+              <option value="handyman">Handyman</option>
+              <option value="pressure">Pressure Washing</option>
+              <option value="detailing">Auto Detailing</option>
+            </select>
+            <p class="field-error" data-error-for="trade"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" required maxlength="80" />
+              <p class="field-error" data-error-for="city"></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number <span>(optional)</span></label>
+              <input id="phone" name="phone" type="tel" maxlength="40" />
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+          </div>
+          <p class="form-status" id="preview-status" role="status"></p>
+          <button class="btn btn-block btn-lg" type="submit">Show my preview</button>
+        </form>
+      </section>
+
+      <section class="preview-live" id="preview-live" hidden>
+        <div class="launch-banner" id="launch-banner">
+          <p id="banner-copy">Like this preview? Launch it in 48 hours</p>
+          <a class="btn btn-small" id="banner-order" href="/order">Order Now</a>
+        </div>
+        <div id="preview-root"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>LocalForge Web &amp; AI</strong> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+    <script src="/trades.js"></script>
+    <script src="/demo.js"></script>
+    <script src="/chat.js"></script>
+  </body>
+</html>

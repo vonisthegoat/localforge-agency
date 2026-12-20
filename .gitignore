@@ -1,0 +1,7 @@
+node_modules/
+data/*.db
+data/*.db-*
+data/admin-token.txt
+.env
+.DS_Store
+*.log

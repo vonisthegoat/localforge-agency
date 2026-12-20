@@ -1,0 +1,17 @@
+{
+  "name": "localforge-web-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LocalForge Web & AI — agency site and demo-request intake for local trade businesses.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

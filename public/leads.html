@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leads | LocalForge Web &amp; AI</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="leads-page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text">
+            <strong>LocalForge</strong>
+            <small>Lead inbox</small>
+          </span>
+        </a>
+        <a class="btn btn-small" href="/">Back to site</a>
+      </div>
+    </header>
+    <main class="leads-main">
+      <div class="wrap">
+        <p class="eyebrow">Private</p>
+        <h1>Inbox</h1>
+        <p>Paste the admin token from <code>data/admin-token.txt</code> to load free demo requests and paid-order setup details.</p>
+        <form class="token-form" id="token-form">
+          <input id="token" name="token" type="password" autocomplete="current-password" placeholder="Admin token" required />
+          <button class="btn" type="submit">Load leads</button>
+        </form>
+        <p class="form-status" id="leads-status" role="status"></p>
+        <section id="demo-section" hidden>
+          <h2>Free demo requests</h2>
+          <div class="leads-table-wrap" id="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Business</th>
+                  <th>Trade</th>
+                  <th>City</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>Current site</th>
+                </tr>
+              </thead>
+              <tbody id="leads-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="order-section" hidden>
+          <h2>Order onboarding</h2>
+          <p class="table-hint">Scroll sideways to see payment plan, payment method, and checkout mode.</p>
+          <div class="leads-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Business</th>
+                  <th>Owner</th>
+                  <th>Phone</th>
+                  <th>Email</th>
+                  <th>City</th>
+                  <th>Trade &amp; services</th>
+                  <th>Package</th>
+                  <th>Payment plan</th>
+                  <th>Payment method</th>
+                  <th>Mode</th>
+                </tr>
+              </thead>
+              <tbody id="orders-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+    <script src="/leads.js"></script>
+  </body>
+</html>

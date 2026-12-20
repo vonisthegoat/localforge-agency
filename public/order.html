@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Now | LocalForge Web &amp; AI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="flow-page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text"><strong>LocalForge</strong><small>Checkout</small></span>
+        </a>
+        <a class="btn btn-small" href="/demo">Preview my site</a>
+      </div>
+    </header>
+    <main class="flow-main">
+      <div class="wrap order-grid">
+        <section>
+          <p class="eyebrow">Self-serve checkout</p>
+          <h1>Order your LocalForge site</h1>
+          <p id="order-context">Choose the website, then add setup or the AI assistant if you want them.</p>
+          <form class="form-card" id="order-form" novalidate>
+            <fieldset class="choice-card">
+              <legend>Base package</legend>
+              <label class="choice">
+                <input type="radio" name="package" value="starter" checked />
+                <span><strong>Custom Website</strong> · $499 one-time</span>
+              </label>
+            </fieldset>
+            <label class="choice">
+              <input type="checkbox" id="addon-setup" name="addonSetup" />
+              <span><strong>Full Setup + Domain &amp; Business Email</strong> · +$150 one-time</span>
+            </label>
+            <label class="choice toggle-choice">
+              <input type="checkbox" id="addon-ai" name="addonAi" />
+              <span><strong>24/7 AI Assistant</strong> · +$199/mo ongoing</span>
+            </label>
+            <fieldset class="choice-card">
+              <legend>Payment plan for the one-time website cost</legend>
+              <label class="choice">
+                <input type="radio" name="paymentPlan" value="full" checked />
+                <span><strong>Pay in Full</strong> · full one-time total today</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="paymentPlan" value="monthly_3" />
+                <span><strong>3-Month Plan (Monthly)</strong> · 3 equal monthly payments</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="paymentPlan" value="weekly_12" />
+                <span><strong>12-Week Plan (Weekly)</strong> · 12 weekly payments, paid off in 3 months</span>
+              </label>
+            </fieldset>
+            <fieldset class="choice-card">
+              <legend>Preferred payment method</legend>
+              <label class="choice"><input type="radio" name="paymentMethod" value="stripe" /><span data-method-label="stripe"><strong>Card / Apple Pay / Google Pay / Klarna / Afterpay</strong> · Available on request</span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="cashapp" checked /><span data-method-label="cashapp"><strong>Cash App</strong> · $yktorich</span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="venmo" /><span data-method-label="venmo"><strong>Venmo</strong> · Available on request</span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="zelle" /><span data-method-label="zelle"><strong>Zelle</strong> · Available on request</span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="paypal" /><span data-method-label="paypal"><strong>PayPal</strong> · Available on request</span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="btc" /><span data-method-label="btc"><strong>Bitcoin (BTC)</strong></span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="sol" /><span data-method-label="sol"><strong>Solana (SOL)</strong></span></label>
+              <label class="choice"><input type="radio" name="paymentMethod" value="usdc" /><span data-method-label="usdc"><strong>USDC on Solana</strong></span></label>
+            </fieldset>
+            <div class="pay-badges" id="pay-badges" aria-label="Accepted payment methods"></div>
+            <p class="checkout-note" id="checkout-note"></p>
+            <p class="pay-instructions" id="pay-instructions"></p>
+            <p class="checkout-note">Klarna / Afterpay pay-in-4 is available through Stripe when you choose the Stripe payment option.</p>
+            <label class="choice terms-choice">
+              <input type="checkbox" id="agree-terms" name="agreeTerms" required />
+              <span>I agree to the <a href="/terms">Terms of Service</a> — full website &amp; domain ownership transfers once paid in full, and missed payment-plan installments pause hosting until brought current.</span>
+            </label>
+            <p class="field-error" id="terms-error"></p>
+            <button class="btn btn-block btn-lg" id="checkout-btn" type="submit">Reserve &amp; Complete Setup Details</button>
+          </form>
+        </section>
+        <aside class="form-card total-card">
+          <p class="eyebrow">Live total</p>
+          <p class="total-line"><span>Due today</span><strong id="due-today">$499</strong></p>
+          <p class="total-line"><span>Website plan</span><strong id="plan-amount">Pay in full</strong></p>
+          <p class="total-line"><span>AI assistant</span><strong id="due-monthly">$0</strong></p>
+          <ul id="total-lines">
+            <li>Custom Website · $499</li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>LocalForge Web &amp; AI</strong> · Custom websites and AI assistants for local trades</p>
+        <p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+    <script src="/order.js"></script>
+    <script src="/chat.js"></script>
+  </body>
+</html>

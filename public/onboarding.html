@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Setup Details | LocalForge Web &amp; AI</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="flow-page">
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text"><strong>LocalForge</strong><small>Onboarding</small></span>
+        </a>
+        <a class="btn btn-small" href="/order">Back to order</a>
+      </div>
+    </header>
+    <main class="flow-main">
+      <div class="wrap onboarding-wrap">
+        <p class="eyebrow">Post-order setup</p>
+        <h1>Tell us how to build the site</h1>
+        <p id="onboarding-summary">We’ll use these details to launch the site in 48 hours.</p>
+        <form class="form-card" id="onboarding-form" novalidate>
+          <div class="field">
+            <label for="businessName">Business Name</label>
+            <input id="businessName" name="businessName" required maxlength="120" />
+            <p class="field-error" data-error-for="businessName"></p>
+          </div>
+          <div class="field">
+            <label for="ownerName">Owner Name</label>
+            <input id="ownerName" name="ownerName" required maxlength="120" />
+            <p class="field-error" data-error-for="ownerName"></p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required maxlength="40" />
+              <p class="field-error" data-error-for="phone"></p>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required maxlength="120" />
+              <p class="field-error" data-error-for="email"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="city">City / Service Area</label>
+            <input id="city" name="city" required maxlength="120" />
+            <p class="field-error" data-error-for="city"></p>
+          </div>
+          <div class="field">
+            <label for="tradeServices">Trade &amp; Services</label>
+            <textarea id="tradeServices" name="tradeServices" rows="3" required maxlength="400"></textarea>
+            <p class="field-error" data-error-for="tradeServices"></p>
+          </div>
+          <div class="field">
+            <label for="brandStyle">Brand Colors / Style <span>(optional)</span></label>
+            <input id="brandStyle" name="brandStyle" maxlength="200" placeholder="Navy and white, bold and simple" />
+          </div>
+          <div class="field">
+            <label for="preferredDomain">Preferred Domain / Business Email <span>(optional)</span></label>
+            <input id="preferredDomain" name="preferredDomain" maxlength="160" placeholder="yourbusiness.com" />
+          </div>
+          <div class="field">
+            <label for="notes">Notes <span>(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" maxlength="800"></textarea>
+          </div>
+          <label class="choice terms-choice">
+            <input type="checkbox" id="agree-terms" name="agreeTerms" required />
+            <span>I agree to the <a href="/terms">Terms of Service</a> — full website &amp; domain ownership transfers once paid in full, and missed payment-plan installments pause hosting until brought current.</span>
+          </label>
+          <p class="field-error" id="terms-error" data-error-for="agreeTerms"></p>
+          <p class="form-status" id="onboarding-status" role="status"></p>
+          <button class="btn btn-block btn-lg" type="submit">Save setup details</button>
+        </form>
+        <div class="form-card form-success" id="onboarding-success" hidden>
+          <p class="success-kicker">Setup details saved</p>
+          <h2 id="success-title">You’re on the list.</h2>
+          <p id="success-copy">We have the site details and will use them for the 48-hour launch.</p>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>LocalForge Web &amp; AI</strong> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+      </div>
+    </footer>
+    <script src="/onboarding.js"></script>
+    <script src="/chat.js"></script>
+  </body>
+</html>
