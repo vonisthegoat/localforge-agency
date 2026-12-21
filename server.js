@@ -269,7 +269,7 @@ app.post("/api/leads", (req, res) => {
 
   const errors = {};
   if (businessName.length < 2) errors.businessName = "Enter your business name.";
-  if (trade.length < 2) errors.trade = "Tell us your trade or service.";
+  if (trade.length < 2) errors.trade = "Tell us your type of business.";
   if (city.length < 2) errors.city = "Enter your city.";
   if (!isPhone(phone)) errors.phone = "Enter a valid phone number.";
   if (!isEmail(email)) errors.email = "Enter a valid email address.";
@@ -316,7 +316,7 @@ app.post("/api/onboarding", (req, res) => {
   if (!isPhone(phone)) errors.phone = "Enter a valid phone number.";
   if (!isEmail(email)) errors.email = "Enter a valid email address.";
   if (city.length < 2) errors.city = "Enter the city or service area.";
-  if (tradeServices.length < 2) errors.tradeServices = "Tell us the trade and main services.";
+  if (tradeServices.length < 2) errors.tradeServices = "Tell us the type of business and main services.";
   if (req.body?.agreeTerms !== true && req.body?.agreeTerms !== "true" && req.body?.agreeTerms !== "on") {
     errors.agreeTerms = "Agree to the Terms of Service to continue.";
   }

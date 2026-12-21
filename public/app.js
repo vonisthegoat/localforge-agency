@@ -49,7 +49,7 @@ function digits(value) {
 function validate(data) {
   const errors = {};
   if (data.businessName.trim().length < 2) errors.businessName = "Enter your business name.";
-  if (data.trade.trim().length < 2) errors.trade = "Tell us your trade or service.";
+  if (data.trade.trim().length < 2) errors.trade = "Tell us your type of business.";
   if (data.city.trim().length < 2) errors.city = "Enter your city.";
   if (digits(data.phone).length < 10) errors.phone = "Enter a valid phone number.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.email = "Enter a valid email address.";
