@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#12171c" />
+    <title>LocalForge Leads</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #12171c;
+        --ink-2: #1c242c;
+        --steel: #3d4c59;
+        --muted: #9aa8b3;
+        --paper: #f4f0e6;
+        --white: #fffdf8;
+        --line: rgba(244, 240, 230, 0.12);
+        --forge: #c2410c;
+        --forge-hot: #ea580c;
+        --amber: #f59e0b;
+        --ok: #4ade80;
+        --safe-top: env(safe-area-inset-top, 0px);
+        --safe-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--ink);
+        color: var(--white);
+        font-family: Barlow, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.45;
+      }
+
+      body {
+        padding: calc(12px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+      }
+
+      button,
+      input,
+      a {
+        font: inherit;
+      }
+
+      .app {
+        width: min(440px, 100%);
+        margin: 0 auto;
+      }
+
+      .topbar h1 {
+        margin: 0 0 14px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .tab {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--ink-2);
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .tab.is-active {
+        background: var(--forge);
+        border-color: var(--forge);
+        color: var(--white);
+      }
+
+      .panel[hidden] {
+        display: none;
+      }
+
+      .counter-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .counter {
+        margin: 0;
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      .text-toggle {
+        border: 0;
+        background: none;
+        color: var(--amber);
+        font-weight: 600;
+        min-height: 44px;
+        padding: 8px 4px;
+        cursor: pointer;
+      }
+
+      .card {
+        background: var(--ink-2);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px 18px 18px;
+      }
+
+      .meta {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .biz-name {
+        margin: 0 0 10px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 2.15rem;
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+      }
+
+      .phone {
+        margin: 0 0 18px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 56px;
+        border: 0;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--forge-hot);
+        color: var(--white);
+        font-size: 1.12rem;
+      }
+
+      .btn-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .btn-secondary {
+        background: #27323c;
+        color: var(--white);
+        min-height: 52px;
+      }
+
+      .preview-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        margin: 12px 0 0;
+        color: var(--amber);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .message-toggle {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        margin: 0;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        padding: 8px 0;
+        cursor: pointer;
+      }
+
+      .message-box {
+        margin: 8px 0 0;
+        padding: 12px;
+        border-radius: 12px;
+        background: #12171c;
+        color: var(--paper);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        font-family: inherit;
+        font-size: 0.92rem;
+        max-width: 100%;
+      }
+
+      .nav-row {
+        display: grid;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .nav-secondary {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .btn-quiet,
+      .btn-back {
+        min-height: 48px;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+        padding: 0 8px;
+      }
+
+      .btn-next {
+        background: var(--paper);
+        color: var(--ink);
+        min-height: 52px;
+        white-space: nowrap;
+      }
+
+      .sent-badge {
+        display: inline-block;
+        margin-left: 8px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(74, 222, 128, 0.16);
+        color: var(--ok);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .empty {
+        text-align: center;
+        padding: 36px 12px;
+        color: var(--paper);
+      }
+
+      .link-card {
+        display: block;
+        margin-bottom: 12px;
+        padding: 22px 18px;
+        border-radius: 20px;
+        background: var(--ink-2);
+        border: 1px solid var(--line);
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .link-card strong {
+        display: block;
+        font-size: 1.25rem;
+        margin-bottom: 4px;
+      }
+
+      .link-card span {
+        color: var(--muted);
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .field input {
+        width: 100%;
+        min-height: 52px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--ink-2);
+        color: var(--white);
+        padding: 0 14px;
+        font-size: 16px;
+      }
+
+      .custom-url {
+        margin: 8px 0 14px;
+        color: var(--amber);
+        word-break: break-all;
+        font-size: 0.92rem;
+      }
+
+      .status {
+        min-height: 1.3em;
+        margin: 10px 0 0;
+        color: var(--ok);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>LocalForge Leads</h1>
+        <div class="tabs" role="tablist" aria-label="Outreach sections">
+          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="text">Text Leads</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="links">My Links</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="custom">Custom Link</button>
+        </div>
+      </header>
+
+      <section class="panel" id="panel-text" role="tabpanel">
+        <div class="counter-row">
+          <p class="counter" id="counter">42 left to text • 4 sent</p>
+          <button class="text-toggle" type="button" id="sent-toggle">Show sent</button>
+        </div>
+        <article class="card" id="lead-card"></article>
+      </section>
+
+      <section class="panel" id="panel-links" role="tabpanel" hidden>
+        <a class="link-card" href="/">
+          <strong>Live Website</strong>
+          <span>localforge-web.onrender.com</span>
+        </a>
+        <a class="link-card" href="/order">
+          <strong>Order Page</strong>
+          <span>Start a new LocalForge order</span>
+        </a>
+        <a class="link-card" href="/leads">
+          <strong>Owner Inbox</strong>
+          <span>Demo requests and orders</span>
+        </a>
+      </section>
+
+      <section class="panel" id="panel-custom" role="tabpanel" hidden>
+        <div class="card">
+          <div class="field">
+            <label for="custom-name">Business Name</label>
+            <input id="custom-name" maxlength="120" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="custom-trade">Trade</label>
+            <input id="custom-trade" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="custom-city">City</label>
+            <input id="custom-city" maxlength="80" placeholder="Garland, TX" />
+          </div>
+          <p class="custom-url" id="custom-url" style="overflow-wrap:anywhere;word-break:break-word">Fill in the three fields to generate a preview link.</p>
+          <a class="btn btn-primary" id="custom-open" href="#" target="_blank" rel="noopener">Open Preview</a>
+          <button class="btn btn-secondary" type="button" id="custom-copy-text" style="margin-top:10px">Copy Text</button>
+          <p class="status" id="custom-status" role="status"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="/outreach-leads.js"></script>
+    <script>
+      const SITE = "https://localforge-web.onrender.com";
+      const STORAGE_KEY = "localforge-outreach-sent";
+      const leads = Array.isArray(window.OUTREACH_LEADS) ? window.OUTREACH_LEADS : [];
+      const defaultSent = Array.isArray(window.OUTREACH_DEFAULT_SENT) ? window.OUTREACH_DEFAULT_SENT : [23, 24, 25, 26];
+
+      const counterEl = document.getElementById("counter");
+      const sentToggle = document.getElementById("sent-toggle");
+      const cardEl = document.getElementById("lead-card");
+      const customName = document.getElementById("custom-name");
+      const customTrade = document.getElementById("custom-trade");
+      const customCity = document.getElementById("custom-city");
+      const customUrlEl = document.getElementById("custom-url");
+      const customOpen = document.getElementById("custom-open");
+      const customStatus = document.getElementById("custom-status");
+
+      let showSent = false;
+      let currentNumber = null;
+      let sentSet = loadSent();
+
+      function loadSent() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return new Set(defaultSent);
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return new Set(defaultSent);
+          return new Set(parsed.map(Number).filter((n) => n >= 1 && n <= 46));
+        } catch {
+          return new Set(defaultSent);
+        }
+      }
+
+      function saveSent() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...sentSet].sort((a, b) => a - b)));
+      }
+
+      function digits(phone) {
+        return String(phone || "").replace(/\D/g, "");
+      }
+
+      function e164(phone) {
+        const value = digits(phone);
+        if (value.length === 10) return `+1${value}`;
+        if (value.length === 11 && value.startsWith("1")) return `+${value}`;
+        return value ? `+${value}` : "";
+      }
+
+      function cityWithState(lead) {
+        const city = String(lead.city || "").trim();
+        if (/,\s*TX$/i.test(city)) return city;
+        return `${city}, ${lead.state || "TX"}`;
+      }
+
+      function demoUrl(name, trade, city) {
+        return (
+          `${SITE}/demo?name=${encodeURIComponent(name)}` +
+          `&trade=${encodeURIComponent(String(trade || "").toLowerCase())}` +
+          `&city=${encodeURIComponent(city)}`
+        );
+      }
+
+      function leadDemoUrl(lead) {
+        return demoUrl(lead.name, lead.trade, cityWithState(lead));
+      }
+
+      function smsText(name, url) {
+        return (
+          `Quick question about ${name} 👋\n\n` +
+          `I put together a free website preview just for ${name}. Take a look, no strings attached:\n` +
+          `${url}\n\n` +
+          `Here's my site so you can see I'm legit: ${SITE}\n\n` +
+          `What you get:\n` +
+          `• $499 Starter Website, live in 48 hrs\n` +
+          `• +$150 Full Setup + Domain & Business Email\n` +
+          `• +$199/mo optional 24/7 AI Assistant that answers customers for you\n` +
+          `• Pay in Full, 3 monthly, or 12 weekly payments\n\n` +
+          `Want to hop on a quick call or FaceTime and I'll walk you through it?`
+        );
+      }
+
+      function smsHref(phone, text) {
+        return `sms:${e164(phone)}&body=${encodeURIComponent(text)}`;
+      }
+
+      function visibleLeads() {
+        return leads.filter((lead) => showSent || !sentSet.has(lead.n));
+      }
+
+      function currentLead() {
+        const list = visibleLeads();
+        if (!list.length) return null;
+        const exact = list.find((lead) => lead.n === currentNumber);
+        if (exact) return exact;
+        if (currentNumber == null) return list[0];
+        const currentIndex = leads.findIndex((lead) => lead.n === currentNumber);
+        return (
+          list.find((lead) => leads.indexOf(lead) > currentIndex) ||
+          [...list].reverse().find((lead) => leads.indexOf(lead) < currentIndex) ||
+          list[0]
+        );
+      }
+
+      function updateCounter() {
+        const sentCount = leads.filter((lead) => sentSet.has(lead.n)).length;
+        const left = leads.length - sentCount;
+        counterEl.textContent = `${left} left to text • ${sentCount} sent`;
+        sentToggle.textContent = showSent ? "Hide sent" : "Show sent";
+      }
+
+      function flash(button, original) {
+        button.textContent = "Copied!";
+        setTimeout(() => {
+          button.textContent = original;
+        }, 1200);
+      }
+
+      async function copyText(value, button, original) {
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(value);
+            ok = true;
+          }
+        } catch {
+          ok = false;
+        }
+        if (!ok) {
+          const area = document.createElement("textarea");
+          area.value = value;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.top = "0";
+          area.style.left = "0";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.focus();
+          area.setSelectionRange(0, 99999);
+          try {
+            ok = document.execCommand("copy");
+          } catch {
+            ok = false;
+          }
+          document.body.removeChild(area);
+        }
+        if (ok && button) flash(button, original);
+        return ok;
+      }
+
+      function renderCard() {
+        updateCounter();
+        const lead = currentLead();
+        if (!lead) {
+          currentNumber = null;
+          cardEl.innerHTML = `<div class="empty"><p>All caught up. Every visible lead is marked sent.</p></div>`;
+          return;
+        }
+        currentNumber = lead.n;
+        const text = smsText(lead.name, leadDemoUrl(lead));
+        const sent = sentSet.has(lead.n);
+        cardEl.innerHTML = `
+          <p class="meta">Lead #${lead.n} • ${escapeHtml(lead.trade)} • ${escapeHtml(cityWithState(lead))}${
+            sent ? '<span class="sent-badge">Sent</span>' : ""
+          }</p>
+          <h2 class="biz-name">${escapeHtml(lead.name)}</h2>
+          <p class="phone">${escapeHtml(lead.phone)}</p>
+          <a class="btn btn-primary" id="text-now" href="${smsHref(lead.phone, text)}">Text Now (Opens Messages)</a>
+          <div class="btn-row">
+            <button class="btn btn-secondary" type="button" id="copy-number">Copy Number</button>
+            <button class="btn btn-secondary" type="button" id="copy-text">Copy Text</button>
+          </div>
+          <a class="preview-link" href="${leadDemoUrl(lead)}" target="_blank" rel="noopener">Preview Their Site ↗</a>
+          <button class="message-toggle" type="button" id="message-toggle">Show message text</button>
+          <div class="message-box" id="message-box" hidden></div>
+          <div class="nav-row">
+            <button class="btn btn-next" type="button" id="sent-next">Mark Sent & Next →</button>
+            <div class="nav-secondary">
+              <button class="btn-back" type="button" id="back-btn">← Back</button>
+              <button class="btn-quiet" type="button" id="skip-btn">Skip →</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("message-box").textContent = text;
+        document.getElementById("copy-number").addEventListener("click", (event) => {
+          copyText(digits(lead.phone), event.currentTarget, "Copy Number");
+        });
+        document.getElementById("copy-text").addEventListener("click", (event) => {
+          copyText(text, event.currentTarget, "Copy Text");
+        });
+        document.getElementById("message-toggle").addEventListener("click", (event) => {
+          const box = document.getElementById("message-box");
+          const open = box.hidden;
+          box.hidden = !open;
+          event.currentTarget.textContent = open ? "Hide message text" : "Show message text";
+        });
+        document.getElementById("back-btn").addEventListener("click", goBack);
+        document.getElementById("sent-next").addEventListener("click", markSentAndNext);
+        document.getElementById("skip-btn").addEventListener("click", skipLead);
+      }
+
+      function neighbor(step) {
+        const list = visibleLeads();
+        if (!list.length) return null;
+        const index = Math.max(
+          0,
+          list.findIndex((lead) => lead.n === currentNumber)
+        );
+        const next = list[index + step];
+        return next || null;
+      }
+
+      function goBack() {
+        const prev = neighbor(-1);
+        if (prev) currentNumber = prev.n;
+        renderCard();
+      }
+
+      function skipLead() {
+        const next = neighbor(1);
+        if (next) currentNumber = next.n;
+        renderCard();
+      }
+
+      function markSentAndNext() {
+        const lead = currentLead();
+        if (!lead) return;
+        sentSet.add(lead.n);
+        saveSent();
+        const remaining = leads.filter((item) => item.n !== lead.n && (showSent || !sentSet.has(item.n)));
+        const next = remaining.find((item) => leads.indexOf(item) > leads.indexOf(lead)) || remaining[0] || null;
+        currentNumber = next ? next.n : null;
+        renderCard();
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function customCityValue() {
+        const city = customCity.value.trim();
+        if (!city) return "";
+        return /,\s*TX$/i.test(city) ? city : `${city}, TX`;
+      }
+
+      function customDetails() {
+        return {
+          name: customName.value.trim(),
+          trade: customTrade.value.trim(),
+          city: customCityValue(),
+        };
+      }
+
+      function refreshCustom() {
+        const details = customDetails();
+        if (details.name.length < 2 || details.trade.length < 2 || details.city.length < 2) {
+          customUrlEl.textContent = "Fill in the three fields to generate a preview link.";
+          customOpen.href = "#";
+          return null;
+        }
+        const url = demoUrl(details.name, details.trade, details.city);
+        customUrlEl.textContent = url;
+        customOpen.href = url;
+        return { ...details, url, text: smsText(details.name, url) };
+      }
+
+      document.querySelectorAll(".tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((item) => {
+            const active = item === tab;
+            item.classList.toggle("is-active", active);
+            item.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.getElementById("panel-text").hidden = tab.dataset.tab !== "text";
+          document.getElementById("panel-links").hidden = tab.dataset.tab !== "links";
+          document.getElementById("panel-custom").hidden = tab.dataset.tab !== "custom";
+        });
+      });
+
+      sentToggle.addEventListener("click", () => {
+        showSent = !showSent;
+        renderCard();
+      });
+
+      [customName, customTrade, customCity].forEach((input) => {
+        input.addEventListener("input", refreshCustom);
+      });
+
+      customOpen.addEventListener("click", (event) => {
+        if (!refreshCustom()) event.preventDefault();
+      });
+
+      document.getElementById("custom-copy-text").addEventListener("click", async (event) => {
+        const details = refreshCustom();
+        if (!details) {
+          customStatus.textContent = "Enter a business name, trade, and city first.";
+          return;
+        }
+        const ok = await copyText(details.text, event.currentTarget, "Copy Text");
+        customStatus.textContent = ok ? "Message copied." : "Could not copy the message.";
+      });
+
+      saveSent();
+      renderCard();
+    </script>
+  </body>
+</html>
