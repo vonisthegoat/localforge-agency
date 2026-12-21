@@ -365,7 +365,7 @@ app.get("/api/leads", (req, res) => {
   return res.json({ ok: true, leads: listLeads.all(), orders: listOrders.all() });
 });
 
-app.get(["/demo", "/order", "/onboarding", "/leads", "/terms", "/privacy"], (req, res) => {
+app.get(["/demo", "/order", "/onboarding", "/leads", "/terms", "/privacy", "/outreach"], (req, res) => {
   const page = req.path.slice(1);
   res.sendFile(join(__dirname, "public", `${page}.html`));
 });
