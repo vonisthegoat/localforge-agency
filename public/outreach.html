@@ -340,7 +340,7 @@
 
       <section class="panel" id="panel-text" role="tabpanel">
         <div class="counter-row">
-          <p class="counter" id="counter">42 left to text • 4 sent</p>
+          <p class="counter" id="counter">20 left to text • 0 sent</p>
           <button class="text-toggle" type="button" id="sent-toggle">Show sent</button>
         </div>
         <article class="card" id="lead-card"></article>
@@ -388,7 +388,10 @@
       const SITE = "https://localforge-web.onrender.com";
       const STORAGE_KEY = "localforge-outreach-sent";
       const leads = Array.isArray(window.OUTREACH_LEADS) ? window.OUTREACH_LEADS : [];
-      const defaultSent = Array.isArray(window.OUTREACH_DEFAULT_SENT) ? window.OUTREACH_DEFAULT_SENT : [23, 24, 25, 26];
+      const leadIds = new Set(leads.map((lead) => lead.n));
+      const defaultSent = (Array.isArray(window.OUTREACH_DEFAULT_SENT) ? window.OUTREACH_DEFAULT_SENT : []).filter(
+        (n) => leadIds.has(Number(n))
+      );
 
       const counterEl = document.getElementById("counter");
       const sentToggle = document.getElementById("sent-toggle");
@@ -410,7 +413,7 @@
           if (!raw) return new Set(defaultSent);
           const parsed = JSON.parse(raw);
           if (!Array.isArray(parsed)) return new Set(defaultSent);
-          return new Set(parsed.map(Number).filter((n) => n >= 1 && n <= 46));
+          return new Set(parsed.map(Number).filter((n) => leadIds.has(n)));
         } catch {
           return new Set(defaultSent);
         }
