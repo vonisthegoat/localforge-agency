@@ -4,7 +4,7 @@ const FACTS = {
   ai: "The 24/7 AI Assistant is +$199/mo, usually added to the $499 website setup. It replies to quote requests, manages customer emails, books estimates, and handles ongoing website updates.",
   delivery: "LocalForge launches a finished site in 48 hours after the order and setup details are in.",
   payment: "Cash App, Bitcoin, Solana, and USDC on Solana are ready at checkout. The Cash App handle and wallet addresses are shown on /order. Card, Apple Pay, Google Pay, Klarna, Afterpay, Venmo, Zelle, and PayPal are available on request. You can pay the one-time website cost in full, split it into 3 monthly payments, or split it into 12 weekly payments over 3 months. On a $499 site that is about $167/mo or about $42/wk; with the $150 setup it is about $217/mo or about $54/wk. The $199/mo AI assistant stays a separate ongoing monthly add-on.",
-  preview: "Anyone can preview a site at /demo by entering a business name, trade, and city. Phone is optional. Devon can also text a direct preview link.",
+  preview: "Anyone can preview a site at /demo by entering a business name, type of business, and city. Phone is optional. Devon can also text a direct preview link.",
   order: "Order Now opens /order. Choose the $499 website, optionally add the $150 full setup, and optionally add the $199/mo AI assistant. Then complete onboarding details.",
 };
 
@@ -106,7 +106,7 @@ function localAnswer(message) {
   }
   if (includesAny(text, ["ai assistant", "how does the ai", "199", "quote request", "customer email", "books estimate", "ongoing update", "24/7", "24-7"])) {
     return {
-      reply: FACTS.ai + " It is built for local trade businesses, so after-hours quote requests still get a reply while the owner is on a job.",
+      reply: FACTS.ai + " It is built for local businesses, so after-hours quote requests still get a reply while the owner is on a job.",
       chips: ["See pricing", "Payment methods", "Order now"],
       intent: "ai",
     };

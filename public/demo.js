@@ -165,7 +165,7 @@ form.addEventListener("submit", (event) => {
     valid = false;
   }
   if (!details.trade) {
-    setError("trade", "Choose a trade.");
+    setError("trade", "Choose a type of business.");
     valid = false;
   }
   if (details.city.length < 2) {

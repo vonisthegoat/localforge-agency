@@ -368,7 +368,7 @@
             <input id="custom-name" maxlength="120" autocomplete="organization" />
           </div>
           <div class="field">
-            <label for="custom-trade">Trade</label>
+            <label for="custom-trade">Type of business</label>
             <input id="custom-trade" maxlength="80" />
           </div>
           <div class="field">
@@ -676,7 +676,7 @@
       document.getElementById("custom-copy-text").addEventListener("click", async (event) => {
         const details = refreshCustom();
         if (!details) {
-          customStatus.textContent = "Enter a business name, trade, and city first.";
+          customStatus.textContent = "Enter a business name, type of business, and city first.";
           return;
         }
         const ok = await copyText(details.text, event.currentTarget, "Copy Text");
