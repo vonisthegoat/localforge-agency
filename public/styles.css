@@ -1331,6 +1331,45 @@ th {
 .theme-auto .client-top,
 .theme-auto .client-hero,
 .theme-auto .client-foot { background: #111827; }
+.theme-barber .client-top,
+.theme-barber .client-hero,
+.theme-barber .client-foot { background: #3f2a1d; }
+.theme-salon .client-top,
+.theme-salon .client-hero,
+.theme-salon .client-foot { background: #9d174d; }
+.theme-nails .client-top,
+.theme-nails .client-hero,
+.theme-nails .client-foot { background: #be185d; }
+.theme-lash .client-top,
+.theme-lash .client-hero,
+.theme-lash .client-foot { background: #6b21a8; }
+.theme-fence .client-top,
+.theme-fence .client-hero,
+.theme-fence .client-foot { background: #7c4a1e; }
+.theme-sprinkler .client-top,
+.theme-sprinkler .client-hero,
+.theme-sprinkler .client-foot { background: #0f766e; }
+.theme-paint .client-top,
+.theme-paint .client-hero,
+.theme-paint .client-foot { background: #1d4ed8; }
+.theme-repair .client-top,
+.theme-repair .client-hero,
+.theme-repair .client-foot { background: #1e3a8a; }
+.theme-food .client-top,
+.theme-food .client-hero,
+.theme-food .client-foot { background: #9a3412; }
+.theme-fitness .client-top,
+.theme-fitness .client-hero,
+.theme-fitness .client-foot { background: #14532d; }
+.theme-clean .client-top,
+.theme-clean .client-hero,
+.theme-clean .client-foot { background: #0e7490; }
+.theme-pet .client-top,
+.theme-pet .client-hero,
+.theme-pet .client-foot { background: #b45309; }
+.theme-general .client-top,
+.theme-general .client-hero,
+.theme-general .client-foot { background: #334155; }
 
 .sr-only {
   position: absolute;
