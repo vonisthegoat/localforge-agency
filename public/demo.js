@@ -60,8 +60,7 @@ function formatPhone(phone) {
 }
 
 function renderPreview(details) {
-  const tradeKey = window.normalizeTrade(details.trade);
-  const trade = window.LOCALFORGE_TRADES[tradeKey];
+  const trade = window.getTradeTemplate(details.trade);
   const displayPhone = details.phone ? formatPhone(details.phone) : "";
   const phoneLabel = displayPhone || "Request a quote";
   const callLabel = displayPhone ? `Call ${displayPhone}` : "Request a quote";
@@ -145,9 +144,10 @@ function showPreview(details) {
   live.hidden = false;
   document.body.classList.add("preview-active");
   renderPreview(details);
+  const tradeKey = window.normalizeTrade(details.trade);
   const query = new URLSearchParams({
     name: details.name,
-    trade: window.normalizeTrade(details.trade),
+    trade: tradeKey === "general" ? details.trade : tradeKey,
     city: details.city,
   });
   if (details.phone) query.set("phone", details.phone);
