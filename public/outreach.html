@@ -184,6 +184,36 @@
         min-height: 52px;
       }
 
+      .btn-step2 {
+        margin-top: 10px;
+        background: #27323c;
+        color: var(--white);
+        min-height: 52px;
+      }
+
+      .step-toggle {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .step-btn {
+        flex: 1;
+        min-height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--muted);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .step-btn.is-active {
+        background: #27323c;
+        border-color: rgba(244, 240, 230, 0.28);
+        color: var(--white);
+      }
+
       .preview-link {
         display: flex;
         align-items: center;
@@ -340,7 +370,7 @@
 
       <section class="panel" id="panel-text" role="tabpanel">
         <div class="counter-row">
-          <p class="counter" id="counter">20 left to text • 0 sent</p>
+          <p class="counter" id="counter">50 left to text • 0 sent</p>
           <button class="text-toggle" type="button" id="sent-toggle">Show sent</button>
         </div>
         <article class="card" id="lead-card"></article>
@@ -377,6 +407,10 @@
           </div>
           <p class="custom-url" id="custom-url" style="overflow-wrap:anywhere;word-break:break-word">Fill in the three fields to generate a preview link.</p>
           <a class="btn btn-primary" id="custom-open" href="#" target="_blank" rel="noopener">Open Preview</a>
+          <div class="step-toggle" role="group" aria-label="Custom message step">
+            <button class="step-btn is-active" type="button" id="custom-step-1" data-step="1">Step 1</button>
+            <button class="step-btn" type="button" id="custom-step-2" data-step="2">Step 2</button>
+          </div>
           <button class="btn btn-secondary" type="button" id="custom-copy-text" style="margin-top:10px">Copy Text</button>
           <p class="status" id="custom-status" role="status"></p>
         </div>
@@ -405,6 +439,8 @@
 
       let showSent = false;
       let currentNumber = null;
+      let messageStep = 1;
+      let customStep = 1;
       let sentSet = loadSent();
 
       function loadSent() {
@@ -452,11 +488,16 @@
         return demoUrl(lead.name, lead.trade, cityWithState(lead));
       }
 
-      function smsText(name, url) {
-        return (
-          `Quick question about ${name} — I noticed you guys don't have a website up yet, so I put together a free preview just to show what one could look like: ${url}\n\n` +
-          `No pressure to buy anything right now at all. Just wanted to send it over, and if you ever want a site down the road you can always reach me at ${SITE}. Happy to hop on a quick call or FaceTime anytime if you want to check it out.`
-        );
+      function smsStep1(name) {
+        return `Quick question about ${name} — are you the owner? I mocked up a free website preview for you guys, mind if I text over the link?`;
+      }
+
+      function smsStep2(name, url) {
+        return `Here's the free preview I put together for ${name}: ${url} — no pressure to buy anything right now at all, you can always reach me at ${SITE} if you ever want to check it out.`;
+      }
+
+      function smsText(name, url, step) {
+        return Number(step) === 2 ? smsStep2(name, url) : smsStep1(name);
       }
 
       function smsHref(phone, text) {
@@ -527,8 +568,9 @@
         return ok;
       }
 
-      function renderCard() {
+      function renderCard(keepStep) {
         updateCounter();
+        if (!keepStep) messageStep = 1;
         const lead = currentLead();
         if (!lead) {
           currentNumber = null;
@@ -536,7 +578,9 @@
           return;
         }
         currentNumber = lead.n;
-        const text = smsText(lead.name, leadDemoUrl(lead));
+        const step1 = smsStep1(lead.name);
+        const step2 = smsStep2(lead.name, leadDemoUrl(lead));
+        const text = messageStep === 2 ? step2 : step1;
         const sent = sentSet.has(lead.n);
         cardEl.innerHTML = `
           <p class="meta">Lead #${lead.n} • ${escapeHtml(lead.trade)} • ${escapeHtml(cityWithState(lead))}${
@@ -544,12 +588,17 @@
           }</p>
           <h2 class="biz-name">${escapeHtml(lead.name)}</h2>
           <p class="phone">${escapeHtml(lead.phone)}</p>
-          <a class="btn btn-primary" id="text-now" href="${smsHref(lead.phone, text)}">Text Now (Opens Messages)</a>
+          <a class="btn btn-primary" id="text-now" href="${smsHref(lead.phone, step1)}">Text Now (Opens Messages)</a>
+          <a class="btn btn-step2" id="send-preview" href="${smsHref(lead.phone, step2)}">Send Preview</a>
           <div class="btn-row">
             <button class="btn btn-secondary" type="button" id="copy-number">Copy Number</button>
             <button class="btn btn-secondary" type="button" id="copy-text">Copy Text</button>
           </div>
           <a class="preview-link" href="${leadDemoUrl(lead)}" target="_blank" rel="noopener">Preview Their Site ↗</a>
+          <div class="step-toggle" role="group" aria-label="Message step">
+            <button class="step-btn${messageStep === 1 ? " is-active" : ""}" type="button" id="step-1" data-step="1">Step 1</button>
+            <button class="step-btn${messageStep === 2 ? " is-active" : ""}" type="button" id="step-2" data-step="2">Step 2</button>
+          </div>
           <button class="message-toggle" type="button" id="message-toggle">Show message text</button>
           <div class="message-box" id="message-box" hidden></div>
           <div class="nav-row">
@@ -565,7 +614,22 @@
           copyText(digits(lead.phone), event.currentTarget, "Copy Number");
         });
         document.getElementById("copy-text").addEventListener("click", (event) => {
-          copyText(text, event.currentTarget, "Copy Text");
+          const selected = messageStep === 2 ? step2 : step1;
+          copyText(selected, event.currentTarget, "Copy Text");
+        });
+        document.querySelectorAll("#lead-card .step-btn").forEach((button) => {
+          button.addEventListener("click", () => {
+            messageStep = Number(button.dataset.step) === 2 ? 2 : 1;
+            const box = document.getElementById("message-box");
+            const wasOpen = box && !box.hidden;
+            renderCard(true);
+            if (wasOpen) {
+              const nextBox = document.getElementById("message-box");
+              const toggle = document.getElementById("message-toggle");
+              if (nextBox) nextBox.hidden = false;
+              if (toggle) toggle.textContent = "Hide message text";
+            }
+          });
         });
         document.getElementById("message-toggle").addEventListener("click", (event) => {
           const box = document.getElementById("message-box");
@@ -644,7 +708,7 @@
         const url = demoUrl(details.name, details.trade, details.city);
         customUrlEl.textContent = url;
         customOpen.href = url;
-        return { ...details, url, text: smsText(details.name, url) };
+        return { ...details, url, text: smsText(details.name, url, customStep) };
       }
 
       document.querySelectorAll(".tab").forEach((tab) => {
@@ -673,6 +737,15 @@
         if (!refreshCustom()) event.preventDefault();
       });
 
+      document.querySelectorAll("#panel-custom .step-btn").forEach((button) => {
+        button.addEventListener("click", () => {
+          customStep = Number(button.dataset.step) === 2 ? 2 : 1;
+          document.querySelectorAll("#panel-custom .step-btn").forEach((item) => {
+            item.classList.toggle("is-active", item === button);
+          });
+        });
+      });
+
       document.getElementById("custom-copy-text").addEventListener("click", async (event) => {
         const details = refreshCustom();
         if (!details) {
@@ -680,7 +753,7 @@
           return;
         }
         const ok = await copyText(details.text, event.currentTarget, "Copy Text");
-        customStatus.textContent = ok ? "Message copied." : "Could not copy the message.";
+        customStatus.textContent = ok ? `Step ${customStep} message copied.` : "Could not copy the message.";
       });
 
       saveSent();
