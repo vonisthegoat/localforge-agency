@@ -126,7 +126,7 @@ function renderTotal() {
   const setup = setupBox.checked;
   const ai = aiBox.checked;
   const plan = selectedPlan();
-  const oneTime = 499 + (setup ? 150 : 0);
+  const oneTime = 299 + (setup ? 100 : 0);
   let today = oneTime;
   let planLabel = "Pay in full";
   let planLine = `One-time total · ${money(oneTime)}`;
@@ -145,12 +145,12 @@ function renderTotal() {
 
   dueToday.textContent = money(today);
   planAmount.textContent = planLabel;
-  dueMonthly.textContent = ai ? "$199/mo" : "$0";
+  dueMonthly.textContent = ai ? "$99/mo" : "$0";
   totalLines.innerHTML = `
-    <li>Custom Website · $499</li>
-    ${setup ? "<li>Full Setup + Domain &amp; Business Email · $150</li>" : ""}
+    <li>Custom Website · $299</li>
+    ${setup ? "<li>Full Setup + Domain &amp; Business Email · $100</li>" : ""}
     <li>${planLine}</li>
-    ${ai ? "<li>24/7 AI Assistant · $199/mo ongoing</li>" : ""}
+    ${ai ? "<li>24/7 AI Assistant · $99/mo ongoing</li>" : ""}
   `;
   const method = selectedMethod();
   const link = method === "stripe" ? selectedLink() : "";
