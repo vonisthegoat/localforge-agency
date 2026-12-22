@@ -74,20 +74,21 @@
       }
 
       .tabs {
-        display: flex;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
         margin-bottom: 18px;
       }
 
       .tab {
-        flex: 1;
-        min-height: 44px;
+        min-height: 48px;
         border: 1px solid var(--line);
         border-radius: 999px;
         background: var(--ink-2);
         color: var(--muted);
         font-weight: 600;
         cursor: pointer;
+        padding: 8px 10px;
       }
 
       .tab.is-active {
@@ -355,6 +356,33 @@
         color: var(--ok);
         font-weight: 600;
       }
+
+      .email-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .email-card .biz-name {
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+      }
+
+      .email-address {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin: 0 0 16px;
+        color: var(--amber);
+        font-weight: 700;
+        font-size: 1.05rem;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        text-decoration: none;
+      }
+
+      .email-card.is-emailed {
+        opacity: 0.82;
+      }
     </style>
   </head>
   <body>
@@ -363,6 +391,7 @@
         <h1>LocalForge Leads</h1>
         <div class="tabs" role="tablist" aria-label="Outreach sections">
           <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="text">Text Leads</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="emails">Emails (12)</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="links">My Links</button>
           <button class="tab" type="button" role="tab" aria-selected="false" data-tab="custom">Custom Link</button>
         </div>
@@ -374,6 +403,14 @@
           <button class="text-toggle" type="button" id="sent-toggle">Show sent</button>
         </div>
         <article class="card" id="lead-card"></article>
+      </section>
+
+      <section class="panel" id="panel-emails" role="tabpanel" hidden>
+        <div class="counter-row">
+          <p class="counter" id="email-counter">12 left to email • 0 sent</p>
+          <button class="text-toggle" type="button" id="emailed-toggle">Show emailed</button>
+        </div>
+        <div class="email-list" id="email-list"></div>
       </section>
 
       <section class="panel" id="panel-links" role="tabpanel" hidden>
@@ -719,6 +756,7 @@
             item.setAttribute("aria-selected", active ? "true" : "false");
           });
           document.getElementById("panel-text").hidden = tab.dataset.tab !== "text";
+          document.getElementById("panel-emails").hidden = tab.dataset.tab !== "emails";
           document.getElementById("panel-links").hidden = tab.dataset.tab !== "links";
           document.getElementById("panel-custom").hidden = tab.dataset.tab !== "custom";
         });
@@ -758,6 +796,134 @@
 
       saveSent();
       renderCard();
+
+      const EMAIL_STORAGE_KEY = "localforge-outreach-emailed";
+      const emails = Array.isArray(window.OUTREACH_EMAILS) ? window.OUTREACH_EMAILS : [];
+      const emailIds = new Set(emails.map((item) => Number(item.lead_number)));
+      const emailCounterEl = document.getElementById("email-counter");
+      const emailedToggle = document.getElementById("emailed-toggle");
+      const emailListEl = document.getElementById("email-list");
+      let showEmailed = false;
+      let emailedSet = loadEmailed();
+
+      function emailKey(item) {
+        return Number(item.lead_number);
+      }
+
+      function loadEmailed() {
+        try {
+          const raw = localStorage.getItem(EMAIL_STORAGE_KEY);
+          if (!raw) return new Set();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return new Set();
+          return new Set(parsed.map(Number).filter((n) => emailIds.has(n)));
+        } catch {
+          return new Set();
+        }
+      }
+
+      function saveEmailed() {
+        localStorage.setItem(EMAIL_STORAGE_KEY, JSON.stringify([...emailedSet].sort((a, b) => a - b)));
+      }
+
+      function mailtoHref(item) {
+        return `mailto:${item.email}?subject=${encodeURIComponent(item.subject)}&body=${encodeURIComponent(item.body)}`;
+      }
+
+      function emailMessage(item) {
+        return `Subject: ${item.subject}\n\n${item.body}`;
+      }
+
+      function visibleEmails() {
+        return emails.filter((item) => showEmailed || !emailedSet.has(emailKey(item)));
+      }
+
+      function updateEmailCounter() {
+        const sentCount = emails.filter((item) => emailedSet.has(emailKey(item))).length;
+        const left = emails.length - sentCount;
+        emailCounterEl.textContent = `${left} left to email • ${sentCount} sent`;
+        emailedToggle.textContent = showEmailed ? "Hide emailed" : "Show emailed";
+      }
+
+      function markEmailed(item) {
+        emailedSet.add(emailKey(item));
+        saveEmailed();
+        renderEmails();
+      }
+
+      function renderEmails() {
+        updateEmailCounter();
+        const list = visibleEmails();
+        if (!list.length) {
+          emailListEl.innerHTML = `<div class="card empty"><p>All caught up. Every visible email is marked sent.</p></div>`;
+          return;
+        }
+        emailListEl.innerHTML = list
+          .map((item) => {
+            const emailed = emailedSet.has(emailKey(item));
+            const href = mailtoHref(item);
+            return `
+              <article class="card email-card${emailed ? " is-emailed" : ""}" data-lead="${emailKey(item)}">
+                <p class="meta">${escapeHtml(item.trade)} • ${escapeHtml(item.city)}${
+                  emailed ? '<span class="sent-badge">Emailed</span>' : ""
+                }</p>
+                <h2 class="biz-name">${escapeHtml(item.name)}</h2>
+                <a class="email-address" href="${escapeHtml(href)}">${escapeHtml(item.email)}</a>
+                <a class="btn btn-primary email-now" href="${escapeHtml(href)}">Email Now</a>
+                <div class="btn-row">
+                  <button class="btn btn-secondary copy-email" type="button">Copy Email</button>
+                  <button class="btn btn-secondary copy-message" type="button">Copy Message</button>
+                </div>
+                <a class="preview-link" href="${escapeHtml(item.demo_url)}" target="_blank" rel="noopener">Preview Their Site ↗</a>
+                <div class="nav-row">
+                  <button class="btn btn-next mark-emailed" type="button">${
+                    emailed ? "Marked Emailed" : "Mark Emailed"
+                  }</button>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        emailListEl.querySelectorAll(".email-card").forEach((card) => {
+          const item = emails.find((entry) => emailKey(entry) === Number(card.dataset.lead));
+          if (!item) return;
+          const markFromLink = () => {
+            if (!emailedSet.has(emailKey(item))) {
+              emailedSet.add(emailKey(item));
+              saveEmailed();
+              updateEmailCounter();
+              card.classList.add("is-emailed");
+              const meta = card.querySelector(".meta");
+              if (meta && !meta.querySelector(".sent-badge")) {
+                meta.insertAdjacentHTML("beforeend", '<span class="sent-badge">Emailed</span>');
+              }
+              const markBtn = card.querySelector(".mark-emailed");
+              if (markBtn) markBtn.textContent = "Marked Emailed";
+            }
+          };
+          card.querySelectorAll(".email-now, .email-address").forEach((link) => {
+            link.addEventListener("click", markFromLink);
+          });
+          card.querySelector(".copy-email").addEventListener("click", (event) => {
+            copyText(item.email, event.currentTarget, "Copy Email");
+          });
+          card.querySelector(".copy-message").addEventListener("click", (event) => {
+            copyText(emailMessage(item), event.currentTarget, "Copy Message");
+          });
+          card.querySelector(".mark-emailed").addEventListener("click", () => {
+            markEmailed(item);
+          });
+        });
+      }
+
+      emailedToggle.addEventListener("click", () => {
+        showEmailed = !showEmailed;
+        renderEmails();
+      });
+
+      saveEmailed();
+      renderEmails();
     </script>
   </body>
 </html>
