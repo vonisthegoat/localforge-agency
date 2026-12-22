@@ -307,8 +307,8 @@ app.post("/api/onboarding", (req, res) => {
   const paymentPlan = ["full", "monthly_3", "weekly_12"].includes(requestedPlan) ? requestedPlan : "full";
   const requestedMethod = clean(req.body?.paymentMethod, 20);
   const paymentMethod = PAYMENT_METHODS.includes(requestedMethod) ? requestedMethod : "stripe";
-  const oneTimeTotal = 499 + (addonSetup ? 150 : 0);
-  const monthlyTotal = addonAi ? 199 : 0;
+  const oneTimeTotal = 299 + (addonSetup ? 100 : 0);
+  const monthlyTotal = addonAi ? 99 : 0;
 
   const errors = {};
   if (businessName.length < 2) errors.businessName = "Enter the business name.";

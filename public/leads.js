@@ -36,7 +36,7 @@ function fillTable(target, rows, emptyMessage, columnCount) {
 function packageLabel(order) {
   const parts = [`$${order.one_time_total} one-time`];
   if (order.addon_setup) parts.push("full setup");
-  if (order.addon_ai) parts.push("AI $199/mo");
+  if (order.addon_ai) parts.push("AI $99/mo");
   return parts.join("\n");
 }
 

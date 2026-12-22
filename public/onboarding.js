@@ -39,8 +39,8 @@ if (query.get("city")) document.getElementById("city").value = query.get("city")
 if (query.get("trade")) document.getElementById("tradeServices").value = query.get("trade");
 if (savedOrder.agreed) document.getElementById("agree-terms").checked = true;
 
-const today = 499 + (selection.addonSetup ? 150 : 0);
-const monthly = selection.addonAi ? " + $199/mo" : "";
+const today = 299 + (selection.addonSetup ? 100 : 0);
+const monthly = selection.addonAi ? " + $99/mo" : "";
 summary.textContent = `Selected: Custom Website${selection.addonSetup ? " + Full Setup" : ""}${selection.addonAi ? " + AI Assistant" : ""}. Payment plan: ${planLabels[selection.paymentPlan]}. Payment method: ${methodLabels[selection.paymentMethod]}. One-time total $${today}${monthly}. We’ll use these details to launch the site in 48 hours.`;
 
 function paymentInstructions(method, checkout) {
@@ -111,7 +111,7 @@ form.addEventListener("submit", async (event) => {
     document.getElementById("success-title").textContent = `Setup saved for ${result.businessName}.`;
     const checkout = await fetch("/api/checkout").then((response) => response.json()).catch(() => ({}));
     document.getElementById("success-copy").textContent =
-      `We have the details for the $${result.oneTimeTotal} website${result.monthlyTotal ? " and $199/mo AI assistant" : ""}. ${paymentInstructions(selection.paymentMethod, checkout)} Launch target is 48 hours.`;
+      `We have the details for the $${result.oneTimeTotal} website${result.monthlyTotal ? " and $99/mo AI assistant" : ""}. ${paymentInstructions(selection.paymentMethod, checkout)} Launch target is 48 hours.`;
   } catch (error) {
     statusEl.textContent = error.message || "Something went wrong. Please try again.";
   }
