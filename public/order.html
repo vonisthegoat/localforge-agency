@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body class="flow-page">
+  <body class="flow-page order-page">
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href="/">
@@ -24,74 +24,95 @@
       <div class="wrap back-bar">
         <a class="back-btn" href="/">← Back</a>
       </div>
-      <div class="wrap order-grid">
-        <section>
-          <p class="eyebrow">Self-serve checkout</p>
+      <div class="wrap checkout-shell">
+        <header class="checkout-intro">
+          <p class="eyebrow">Secure checkout</p>
           <h1>Order your LocalForge site</h1>
-          <p id="order-context">Choose Starter, Pro, or Full Setup with the 24/7 AI assistant.</p>
-          <form class="form-card" id="order-form" novalidate>
-            <fieldset class="choice-card">
-              <legend>Package</legend>
-              <label class="choice">
+          <p id="order-context">Pick a package, then pay instantly with Apple Pay or card.</p>
+        </header>
+
+        <form class="checkout-form" id="order-form" novalidate>
+          <fieldset class="pkg-fieldset">
+            <legend>Package</legend>
+            <div class="pkg-grid" role="radiogroup" aria-label="Package">
+              <label class="pkg-card">
                 <input type="radio" name="package" value="starter" checked />
-                <span><strong>Starter Website</strong> · $49.99 one-time</span>
+                <span class="pkg-kicker">Starter</span>
+                <strong>Starter Website</strong>
+                <span class="pkg-price">$49.99</span>
+                <span class="pkg-copy">Custom mobile site, live in 48 hours.</span>
               </label>
-              <label class="choice">
+              <label class="pkg-card is-popular">
                 <input type="radio" name="package" value="pro" />
-                <span><strong>Pro Website + Domain &amp; Email</strong> · $99.99 one-time</span>
+                <span class="pkg-flag">Most popular</span>
+                <span class="pkg-kicker">Pro</span>
+                <strong>Pro Website + Domain &amp; Email</strong>
+                <span class="pkg-price">$99.99</span>
+                <span class="pkg-copy">Site plus .com domain and business email.</span>
               </label>
-              <label class="choice">
+              <label class="pkg-card">
                 <input type="radio" name="package" value="ai" />
-                <span><strong>Full Setup + 24/7 AI Assistant</strong> · $149.99 one-time · first month of AI included, optional $99/mo after</span>
+                <span class="pkg-kicker">Full setup</span>
+                <strong>Full Setup + 24/7 AI Assistant</strong>
+                <span class="pkg-price">$149.99</span>
+                <span class="pkg-copy">Everything in Pro, plus a 24/7 AI assistant.</span>
               </label>
-            </fieldset>
-            <fieldset class="choice-card">
-              <legend>Payment plan for the one-time package cost</legend>
-              <label class="choice">
-                <input type="radio" name="paymentPlan" value="full" checked />
-                <span><strong>Pay in Full</strong> · full one-time total today</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="paymentPlan" value="monthly_3" />
-                <span><strong>3-Month Plan (Monthly)</strong> · 3 equal monthly payments</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="paymentPlan" value="weekly_12" />
-                <span><strong>12-Week Plan (Weekly)</strong> · 12 weekly payments, paid off in 3 months</span>
-              </label>
-            </fieldset>
-            <fieldset class="choice-card">
-              <legend>Preferred payment method</legend>
-              <label class="choice"><input type="radio" name="paymentMethod" value="stripe" /><span data-method-label="stripe"><strong>Card / Apple Pay / Google Pay / Klarna / Afterpay</strong> · Available on request</span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="cashapp" checked /><span data-method-label="cashapp"><strong>Cash App</strong> · $yktorich</span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="venmo" /><span data-method-label="venmo"><strong>Venmo</strong> · Available on request</span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="zelle" /><span data-method-label="zelle"><strong>Zelle</strong> · Available on request</span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="paypal" /><span data-method-label="paypal"><strong>PayPal</strong> · Available on request</span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="btc" /><span data-method-label="btc"><strong>Bitcoin (BTC)</strong></span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="sol" /><span data-method-label="sol"><strong>Solana (SOL)</strong></span></label>
-              <label class="choice"><input type="radio" name="paymentMethod" value="usdc" /><span data-method-label="usdc"><strong>USDC on Solana</strong></span></label>
-            </fieldset>
-            <div class="pay-badges" id="pay-badges" aria-label="Accepted payment methods"></div>
-            <p class="checkout-note" id="checkout-note"></p>
-            <p class="pay-instructions" id="pay-instructions"></p>
-            <p class="checkout-note">Klarna / Afterpay pay-in-4 is available through Stripe when you choose the Stripe payment option.</p>
-            <label class="choice terms-choice">
+            </div>
+          </fieldset>
+
+          <section class="pay-card" aria-labelledby="instant-heading">
+            <div class="pay-card-head">
+              <p class="eyebrow">Instant Checkout</p>
+              <h2 id="instant-heading">Apple Pay &amp; Card</h2>
+              <p class="pay-lead">Pay securely with Apple Pay or credit / debit card. Google Pay, Klarna, and Afterpay are also available at checkout.</p>
+            </div>
+            <ul class="pay-methods" aria-label="Instant payment methods">
+              <li class="pay-method is-featured">Apple Pay</li>
+              <li class="pay-method is-featured">Credit / Debit Card</li>
+              <li class="pay-method">Google Pay</li>
+              <li class="pay-method">Klarna</li>
+              <li class="pay-method">Afterpay</li>
+            </ul>
+            <label class="choice terms-choice checkout-terms">
               <input type="checkbox" id="agree-terms" name="agreeTerms" required />
-              <span>I agree to the <a href="/terms">Terms of Service</a> — full website &amp; domain ownership transfers once paid in full, and missed payment-plan installments pause hosting until brought current.</span>
+              <span>I agree to the <a href="/terms">Terms of Service</a>. Full website and domain ownership transfers once paid in full.</span>
             </label>
             <p class="field-error" id="terms-error"></p>
-            <button class="btn btn-block btn-lg" id="checkout-btn" type="submit">Reserve &amp; Complete Setup Details</button>
-          </form>
-        </section>
-        <aside class="form-card total-card">
-          <p class="eyebrow">Live total</p>
-          <p class="total-line"><span>Due today</span><strong id="due-today">$49.99</strong></p>
-          <p class="total-line"><span>Package plan</span><strong id="plan-amount">Pay in full</strong></p>
-          <p class="total-line"><span>AI assistant</span><strong id="due-monthly">$0</strong></p>
-          <ul id="total-lines">
-            <li>Starter Website · $49.99</li>
-          </ul>
-        </aside>
+            <button class="btn btn-block btn-lg checkout-pay-btn" id="checkout-btn" type="submit">Pay $49.99 with Apple Pay / Card</button>
+            <p class="pay-subtitle">Apple Pay, Google Pay, Klarna &amp; Afterpay available at checkout</p>
+          </section>
+
+          <section class="crypto-panel" aria-labelledby="crypto-heading">
+            <div class="crypto-panel-head">
+              <p class="eyebrow">Or pay with crypto</p>
+              <h2 id="crypto-heading">Crypto · BTC · SOL · USDC</h2>
+            </div>
+            <div class="coin-pills" role="radiogroup" aria-label="Cryptocurrency">
+              <button class="coin-pill is-active" type="button" data-coin="btc" aria-pressed="true">Bitcoin (BTC)</button>
+              <button class="coin-pill" type="button" data-coin="sol" aria-pressed="false">Solana (SOL)</button>
+              <button class="coin-pill" type="button" data-coin="usdc" aria-pressed="false">USDC on Solana</button>
+            </div>
+            <div class="crypto-card">
+              <div class="crypto-meta">
+                <div>
+                  <p class="alt-kicker">Amount due</p>
+                  <p class="alt-amount" id="crypto-amount">$49.99</p>
+                </div>
+                <span class="network-badge" id="crypto-network">Bitcoin Network</span>
+              </div>
+              <p class="alt-help" id="crypto-help">Send the USD equivalent in Bitcoin, then complete setup.</p>
+              <p class="wallet-label">Wallet address</p>
+              <div class="copy-row crypto-copy">
+                <code class="copy-value wallet-address" id="crypto-address">bc1qz2u9wcvwfs9tkan9qnzywtqqvqyl6rmzvjsk86</code>
+                <button class="copy-btn" type="button" id="copy-address" data-copy-target="crypto-address">Copy Address</button>
+              </div>
+            </div>
+            <button class="btn btn-block btn-dark crypto-submit" type="button" id="crypto-submit">I've Sent Crypto — Complete Setup</button>
+          </section>
+
+          <input type="hidden" name="paymentPlan" id="payment-plan" value="full" />
+          <input type="hidden" name="paymentMethod" id="payment-method" value="stripe" />
+        </form>
       </div>
     </main>
     <footer class="site-footer">

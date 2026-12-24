@@ -1594,7 +1594,7 @@ th {
     padding-right: 68px;
   }
 
-  #checkout-btn,
+  #crypto-submit,
   #onboarding-form .btn-block {
     margin-bottom: 64px;
   }
@@ -1663,5 +1663,393 @@ th {
 
   .faq-list details {
     padding-right: 168px;
+  }
+}
+
+.order-page .flow-main {
+  padding-bottom: 48px;
+}
+
+.checkout-shell {
+  width: min(760px, calc(100% - 32px));
+}
+
+@media (min-width: 900px) {
+  .checkout-shell {
+    width: min(980px, calc(100% - 48px));
+  }
+}
+
+.checkout-intro {
+  margin-bottom: 22px;
+}
+
+.checkout-intro h1 {
+  max-width: none;
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  margin-bottom: 10px;
+}
+
+.checkout-intro p:last-child {
+  margin: 0;
+  color: var(--steel);
+  max-width: 38rem;
+}
+
+.pkg-fieldset {
+  border: 0;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.pkg-fieldset legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.pkg-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.pkg-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "kicker price"
+    "name price"
+    "copy copy";
+  gap: 2px 12px;
+  align-items: start;
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(18, 23, 28, 0.03);
+}
+
+.pkg-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pkg-kicker {
+  grid-area: kicker;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pkg-card strong {
+  grid-area: name;
+  font-size: 1.02rem;
+  line-height: 1.25;
+}
+
+.pkg-price {
+  grid-area: price;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 1.7rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.pkg-copy {
+  grid-area: copy;
+  margin-top: 6px;
+  color: var(--steel);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.pkg-flag {
+  position: absolute;
+  top: -9px;
+  right: 14px;
+  background: var(--forge-hot);
+  color: white;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pkg-card:has(input:checked) {
+  border-color: var(--forge-hot);
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+  background: #fffaf4;
+}
+
+.pkg-card:has(input:focus-visible) {
+  outline: 2px solid var(--forge-hot);
+  outline-offset: 2px;
+}
+
+.pay-card,
+.crypto-panel {
+  background: var(--white);
+  border: 1.5px solid var(--line);
+  border-radius: 20px;
+  padding: 20px 18px 18px;
+  box-shadow: var(--shadow);
+}
+
+.pay-card {
+  margin-bottom: 14px;
+}
+
+.pay-card-head h2,
+.crypto-panel-head h2 {
+  max-width: none;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  margin-bottom: 8px;
+}
+
+.pay-lead,
+.pay-subtitle,
+.alt-help {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.95rem;
+}
+
+.pay-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 14px;
+}
+
+.pay-method {
+  border: 1.5px solid var(--line);
+  background: #f7f3ea;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.pay-method.is-featured {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.checkout-terms {
+  margin: 0 0 4px;
+  background: #f8f4ec;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.checkout-pay-btn {
+  margin-top: 8px;
+  font-size: 1.08rem;
+}
+
+.pay-subtitle {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.86rem;
+}
+
+.crypto-panel {
+  box-shadow: none;
+  background: #fbf8f1;
+}
+
+.crypto-panel-head {
+  margin-bottom: 14px;
+}
+
+.coin-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.coin-pill {
+  min-height: 42px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.coin-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+
+.coin-pill:focus-visible,
+.copy-btn:focus-visible {
+  outline: 2px solid var(--forge-hot);
+  outline-offset: 2px;
+}
+
+.crypto-card {
+  background: #12171c;
+  color: var(--white);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.crypto-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.alt-kicker {
+  margin: 0 0 4px;
+  color: #cbbfa8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.alt-amount {
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.network-badge {
+  flex: 0 0 auto;
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--amber);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.crypto-card .alt-help {
+  margin: 10px 0 14px;
+  color: #d9d0bf;
+}
+
+.wallet-label {
+  margin: 0 0 6px;
+  color: #cbbfa8;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.copy-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.copy-value {
+  display: block;
+  min-width: 0;
+  background: rgba(255, 253, 248, 0.06);
+  border: 1px solid rgba(255, 253, 248, 0.12);
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #fffdf8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.copy-btn {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--amber);
+  color: var(--ink);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.copy-btn.is-copied {
+  background: #86efac;
+}
+
+.crypto-submit {
+  box-shadow: 0 8px 0 #05070a;
+}
+
+@media (max-width: 759px) {
+  .order-page .pay-lead,
+  .order-page .crypto-meta,
+  .order-page .checkout-intro p:last-child {
+    padding-right: 58px;
+  }
+}
+
+@media (max-width: 420px) {
+  .copy-row {
+    grid-template-columns: 1fr;
+  }
+
+  .copy-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 760px) {
+  .pkg-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pkg-card {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "kicker"
+      "name"
+      "price"
+      "copy";
+    min-height: 100%;
+    padding: 18px 16px 16px;
+  }
+
+  .pkg-price {
+    margin-top: 8px;
+    font-size: 2rem;
+  }
+
+  .pay-card,
+  .crypto-panel {
+    padding: 24px;
   }
 }
