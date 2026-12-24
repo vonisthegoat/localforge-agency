@@ -412,7 +412,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://designroofing.com/locations/",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Design+Roofing+and+Contractors&trade=roofing&city=Dallas%2C+TX",
     "subject": "Quick question about Design Roofing and Contractors",
-    "body": "Hi Design Roofing and Contractors team,\n\nQuick question — I put together a free website preview just for Design Roofing and Contractors, built around your business: https://localforge-web.onrender.com/demo?name=Design+Roofing+and+Contractors&trade=roofing&city=Dallas%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Design Roofing and Contractors team,\n\nQuick question — I put together a free website preview just for Design Roofing and Contractors, built around your business: https://localforge-web.onrender.com/demo?name=Design+Roofing+and+Contractors&trade=roofing&city=Dallas%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Previously verified in top10-outreach.json; re-checked live today."
   },
   {
@@ -425,7 +425,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.metalroofing.com/product-page/swordsmen-roofing-construction-llc",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Swordsmen+Roofing+%26+Construction%2C+LLC&trade=roofing&city=Dallas%2C+TX",
     "subject": "Quick question about Swordsmen Roofing & Construction, LLC",
-    "body": "Hi Swordsmen Roofing & Construction, LLC team,\n\nQuick question — I put together a free website preview just for Swordsmen Roofing & Construction, LLC, built around your business: https://localforge-web.onrender.com/demo?name=Swordsmen+Roofing+%26+Construction%2C+LLC&trade=roofing&city=Dallas%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Swordsmen Roofing & Construction, LLC team,\n\nQuick question — I put together a free website preview just for Swordsmen Roofing & Construction, LLC, built around your business: https://localforge-web.onrender.com/demo?name=Swordsmen+Roofing+%26+Construction%2C+LLC&trade=roofing&city=Dallas%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Previously verified in top10-outreach.json; re-checked live today."
   },
   {
@@ -438,7 +438,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://concretecontractorslist.com/concrete-contractor/g-i-concrete-and-tree-services-austin-tx/",
     "demo_url": "https://localforge-web.onrender.com/demo?name=G+%26+I+Concrete+LLC&trade=concrete&city=Austin%2C+TX",
     "subject": "Quick question about G & I Concrete LLC",
-    "body": "Hi G & I Concrete LLC team,\n\nQuick question — I put together a free website preview just for G & I Concrete LLC, built around your business: https://localforge-web.onrender.com/demo?name=G+%26+I+Concrete+LLC&trade=concrete&city=Austin%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi G & I Concrete LLC team,\n\nQuick question — I put together a free website preview just for G & I Concrete LLC, built around your business: https://localforge-web.onrender.com/demo?name=G+%26+I+Concrete+LLC&trade=concrete&city=Austin%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Previously verified in top10-outreach.json; re-checked live today."
   },
   {
@@ -451,7 +451,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.facebook.com/p/Plumb-Order-LLC-100045936024600/",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Plumb+%26+Order+LLC&trade=plumbing&city=Round+Rock%2C+TX",
     "subject": "Quick question about Plumb & Order LLC",
-    "body": "Hi Plumb & Order LLC team,\n\nQuick question — I put together a free website preview just for Plumb & Order LLC, built around your business: https://localforge-web.onrender.com/demo?name=Plumb+%26+Order+LLC&trade=plumbing&city=Round+Rock%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Plumb & Order LLC team,\n\nQuick question — I put together a free website preview just for Plumb & Order LLC, built around your business: https://localforge-web.onrender.com/demo?name=Plumb+%26+Order+LLC&trade=plumbing&city=Round+Rock%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "From the Facebook page intro in search results; lists (512) 900-0054, matching the lead."
   },
   {
@@ -464,7 +464,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.facebook.com/CHAroofing/",
     "demo_url": "https://localforge-web.onrender.com/demo?name=C.H.A.+Roofing&trade=roofing&city=Irving%2C+TX",
     "subject": "Quick question about C.H.A. Roofing",
-    "body": "Hi C.H.A. Roofing team,\n\nQuick question — I put together a free website preview just for C.H.A. Roofing, built around your business: https://localforge-web.onrender.com/demo?name=C.H.A.+Roofing&trade=roofing&city=Irving%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi C.H.A. Roofing team,\n\nQuick question — I put together a free website preview just for C.H.A. Roofing, built around your business: https://localforge-web.onrender.com/demo?name=C.H.A.+Roofing&trade=roofing&city=Irving%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Facebook page intro lists +1 469-489-7773, matching the lead."
   },
   {
@@ -477,7 +477,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.facebook.com/323fencecompany",
     "demo_url": "https://localforge-web.onrender.com/demo?name=3%3A23+Fence+Company&trade=fencing&city=San+Antonio%2C+TX",
     "subject": "Quick question about 3:23 Fence Company",
-    "body": "Hi 3:23 Fence Company team,\n\nQuick question — I put together a free website preview just for 3:23 Fence Company, built around your business: https://localforge-web.onrender.com/demo?name=3%3A23+Fence+Company&trade=fencing&city=San+Antonio%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi 3:23 Fence Company team,\n\nQuick question — I put together a free website preview just for 3:23 Fence Company, built around your business: https://localforge-web.onrender.com/demo?name=3%3A23+Fence+Company&trade=fencing&city=San+Antonio%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Facebook page intro lists (210) 538-4227, matching the lead."
   },
   {
@@ -490,7 +490,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.facebook.com/JPDesigns15",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Ogre+Sprinkler&trade=sprinkler+%2F+irrigation&city=Spring%2C+TX",
     "subject": "Quick question about Ogre Sprinkler",
-    "body": "Hi Ogre Sprinkler team,\n\nQuick question — I put together a free website preview just for Ogre Sprinkler, built around your business: https://localforge-web.onrender.com/demo?name=Ogre+Sprinkler&trade=sprinkler+%2F+irrigation&city=Spring%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Ogre Sprinkler team,\n\nQuick question — I put together a free website preview just for Ogre Sprinkler, built around your business: https://localforge-web.onrender.com/demo?name=Ogre+Sprinkler&trade=sprinkler+%2F+irrigation&city=Spring%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Public Facebook post lists 'Company phone - 8326160500' and 'Email: Moses@ogresprinkler.com'."
   },
   {
@@ -503,7 +503,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://houstonsuburb.com/patrick-roofing/",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Patrick+Roofing&trade=roofing&city=Spring%2C+TX",
     "subject": "Quick question about Patrick Roofing",
-    "body": "Hi Patrick Roofing team,\n\nQuick question — I put together a free website preview just for Patrick Roofing, built around your business: https://localforge-web.onrender.com/demo?name=Patrick+Roofing&trade=roofing&city=Spring%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Patrick Roofing team,\n\nQuick question — I put together a free website preview just for Patrick Roofing, built around your business: https://localforge-web.onrender.com/demo?name=Patrick+Roofing&trade=roofing&city=Spring%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Lists (281) 376-5252, matching the lead."
   },
   {
@@ -516,7 +516,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.allbiz.com/business/mendozas-paint-remodeling-832-643-3822",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Mendoza%27s+Paint+%26+Remodeling&trade=painting&city=Houston%2C+TX",
     "subject": "Quick question about Mendoza's Paint & Remodeling",
-    "body": "Hi Mendoza's Paint & Remodeling team,\n\nQuick question — I put together a free website preview just for Mendoza's Paint & Remodeling, built around your business: https://localforge-web.onrender.com/demo?name=Mendoza%27s+Paint+%26+Remodeling&trade=painting&city=Houston%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Mendoza's Paint & Remodeling team,\n\nQuick question — I put together a free website preview just for Mendoza's Paint & Remodeling, built around your business: https://localforge-web.onrender.com/demo?name=Mendoza%27s+Paint+%26+Remodeling&trade=painting&city=Houston%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Saved AllBiz listing page (/workspace/agency/sf8/ab.html) lists telephone (832) 643-3822, matching the lead."
   },
   {
@@ -529,7 +529,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.allbiz.com/business/every-angle-roofing-512-222-7818",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Every+Angle&trade=roofing&city=Austin%2C+TX",
     "subject": "Quick question about Every Angle",
-    "body": "Hi Every Angle team,\n\nQuick question — I put together a free website preview just for Every Angle, built around your business: https://localforge-web.onrender.com/demo?name=Every+Angle&trade=roofing&city=Austin%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Every Angle team,\n\nQuick question — I put together a free website preview just for Every Angle, built around your business: https://localforge-web.onrender.com/demo?name=Every+Angle&trade=roofing&city=Austin%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "AllBiz listing in search results lists (512) 222-7818, matching the lead."
   },
   {
@@ -542,7 +542,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://www.allbiz.com/business/renaissance-painting-roofing_16-512-244-3281",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Renaissance+Painting+%26+Roofing&trade=roofing&city=Round+Rock%2C+TX",
     "subject": "Quick question about Renaissance Painting & Roofing",
-    "body": "Hi Renaissance Painting & Roofing team,\n\nQuick question — I put together a free website preview just for Renaissance Painting & Roofing, built around your business: https://localforge-web.onrender.com/demo?name=Renaissance+Painting+%26+Roofing&trade=roofing&city=Round+Rock%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Renaissance Painting & Roofing team,\n\nQuick question — I put together a free website preview just for Renaissance Painting & Roofing, built around your business: https://localforge-web.onrender.com/demo?name=Renaissance+Painting+%26+Roofing&trade=roofing&city=Round+Rock%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "AllBiz listing in search results; owner Paul Pansano; phone (512) 244-3281 matches the lead."
   },
   {
@@ -555,7 +555,7 @@ window.OUTREACH_EMAILS = [
     "source_url": "https://halaman-kuning.cybo.com/US-biz/pitts-roofing-company-inc",
     "demo_url": "https://localforge-web.onrender.com/demo?name=Pitts+Roofing+Company%2C+Inc.&trade=roofing&city=Fort+Worth%2C+TX",
     "subject": "Quick question about Pitts Roofing Company, Inc.",
-    "body": "Hi Pitts Roofing Company, Inc. team,\n\nQuick question — I put together a free website preview just for Pitts Roofing Company, Inc., built around your business: https://localforge-web.onrender.com/demo?name=Pitts+Roofing+Company%2C+Inc.&trade=roofing&city=Fort+Worth%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $299 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
+    "body": "Hi Pitts Roofing Company, Inc. team,\n\nQuick question — I put together a free website preview just for Pitts Roofing Company, Inc., built around your business: https://localforge-web.onrender.com/demo?name=Pitts+Roofing+Company%2C+Inc.&trade=roofing&city=Fort+Worth%2C+TX\n\nNo pressure to buy anything right now. If you ever want a site, the $49.99 Starter Website is live in 48 hours with payment plans available, and details are at https://localforge-web.onrender.com.\n\nFeel free to reply here, or text or call me anytime. Thanks!\n\nDevon Johnson\nLocalForge Web & AI",
     "note": "Cybo listing in search results lists (817) 838-2299, matching the lead."
   }
 ];

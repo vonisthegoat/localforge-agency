@@ -25,25 +25,25 @@
         <section>
           <p class="eyebrow">Self-serve checkout</p>
           <h1>Order your LocalForge site</h1>
-          <p id="order-context">Choose the website, then add setup or the AI assistant if you want them.</p>
+          <p id="order-context">Choose Starter, Pro, or Full Setup with the 24/7 AI assistant.</p>
           <form class="form-card" id="order-form" novalidate>
             <fieldset class="choice-card">
-              <legend>Base package</legend>
+              <legend>Package</legend>
               <label class="choice">
                 <input type="radio" name="package" value="starter" checked />
-                <span><strong>Custom Website</strong> · $299 one-time</span>
+                <span><strong>Starter Website</strong> · $49.99 one-time</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="package" value="pro" />
+                <span><strong>Pro Website + Domain &amp; Email</strong> · $99.99 one-time</span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="package" value="ai" />
+                <span><strong>Full Setup + 24/7 AI Assistant</strong> · $149.99 one-time · first month of AI included, optional $99/mo after</span>
               </label>
             </fieldset>
-            <label class="choice">
-              <input type="checkbox" id="addon-setup" name="addonSetup" />
-              <span><strong>Full Setup + Domain &amp; Business Email</strong> · +$100 one-time</span>
-            </label>
-            <label class="choice toggle-choice">
-              <input type="checkbox" id="addon-ai" name="addonAi" />
-              <span><strong>24/7 AI Assistant</strong> · +$99/mo ongoing</span>
-            </label>
             <fieldset class="choice-card">
-              <legend>Payment plan for the one-time website cost</legend>
+              <legend>Payment plan for the one-time package cost</legend>
               <label class="choice">
                 <input type="radio" name="paymentPlan" value="full" checked />
                 <span><strong>Pay in Full</strong> · full one-time total today</span>
@@ -82,11 +82,11 @@
         </section>
         <aside class="form-card total-card">
           <p class="eyebrow">Live total</p>
-          <p class="total-line"><span>Due today</span><strong id="due-today">$299</strong></p>
-          <p class="total-line"><span>Website plan</span><strong id="plan-amount">Pay in full</strong></p>
+          <p class="total-line"><span>Due today</span><strong id="due-today">$49.99</strong></p>
+          <p class="total-line"><span>Package plan</span><strong id="plan-amount">Pay in full</strong></p>
           <p class="total-line"><span>AI assistant</span><strong id="due-monthly">$0</strong></p>
           <ul id="total-lines">
-            <li>Custom Website · $299</li>
+            <li>Starter Website · $49.99</li>
           </ul>
         </aside>
       </div>

@@ -40,7 +40,7 @@ db.exec(`
     package_base TEXT NOT NULL,
     addon_setup INTEGER NOT NULL DEFAULT 0,
     addon_ai INTEGER NOT NULL DEFAULT 0,
-    one_time_total INTEGER NOT NULL,
+    one_time_total REAL NOT NULL,
     monthly_total INTEGER NOT NULL,
     checkout_mode TEXT NOT NULL,
     payment_plan TEXT NOT NULL DEFAULT 'full',
@@ -131,13 +131,68 @@ function isOptionalUrl(value) {
   }
 }
 
+const TIERS = {
+  starter: {
+    id: "starter",
+    name: "Starter Website",
+    price: 49.99,
+    addonSetup: 0,
+    addonAi: 0,
+    monthlyTotal: 0,
+    stripeEnv: "STRIPE_PAYMENT_LINK_STARTER",
+    linkKey: "starter",
+  },
+  pro: {
+    id: "pro",
+    name: "Pro Website + Domain & Email",
+    price: 99.99,
+    addonSetup: 1,
+    addonAi: 0,
+    monthlyTotal: 0,
+    stripeEnv: "STRIPE_PAYMENT_LINK_STARTER_SETUP",
+    linkKey: "starterSetup",
+  },
+  ai: {
+    id: "ai",
+    name: "Full Setup + 24/7 AI Assistant",
+    price: 149.99,
+    addonSetup: 1,
+    addonAi: 1,
+    monthlyTotal: 0,
+    stripeEnv: "STRIPE_PAYMENT_LINK_AI_SETUP",
+    linkKey: "aiSetup",
+  },
+};
+
 function paymentLinks() {
   return {
     starter: clean(process.env.STRIPE_PAYMENT_LINK_STARTER, 300),
     starterSetup: clean(process.env.STRIPE_PAYMENT_LINK_STARTER_SETUP, 300),
-    ai: clean(process.env.STRIPE_PAYMENT_LINK_AI, 300),
     aiSetup: clean(process.env.STRIPE_PAYMENT_LINK_AI_SETUP, 300),
   };
+}
+
+function checkoutTiers() {
+  const links = paymentLinks();
+  return Object.values(TIERS).map((tier) => ({
+    id: tier.id,
+    name: tier.name,
+    price: tier.price,
+    stripeEnv: tier.stripeEnv,
+    stripeLink: links[tier.linkKey] || "",
+  }));
+}
+
+function resolveTier(body = {}) {
+  const requested = clean(body.tier || body.package, 40).toLowerCase();
+  if (["ai", "ai_setup", "full", "full_setup"].includes(requested)) return TIERS.ai;
+  if (["pro", "starter_setup", "setup"].includes(requested)) return TIERS.pro;
+  if (requested === "starter" && !body.addonSetup && !body.addonAi && body.setup !== "1" && body.setup !== 1) {
+    return TIERS.starter;
+  }
+  if (body.addonAi || body.ai === "1" || body.ai === 1 || body.ai === true) return TIERS.ai;
+  if (body.addonSetup || body.setup === "1" || body.setup === 1 || body.setup === true) return TIERS.pro;
+  return TIERS.starter;
 }
 
 const PAYMENT_METHODS = ["stripe", "cashapp", "venmo", "zelle", "paypal", "btc", "sol", "usdc"];
@@ -172,14 +227,6 @@ function stripeConfigured() {
 function checkoutModeFor(method) {
   if (method === "stripe") return stripeConfigured() ? "stripe" : "request";
   return paymentDestinations()[method] ? "direct" : "request";
-}
-
-function linkForSelection(setup, ai) {
-  const links = paymentLinks();
-  if (ai && setup) return links.aiSetup;
-  if (ai) return links.ai;
-  if (setup) return links.starterSetup;
-  return links.starter;
 }
 
 const recentByIp = new Map();
@@ -218,6 +265,7 @@ app.get("/api/checkout", (_req, res) => {
   res.json({
     ok: true,
     demoMode: !livePayout,
+    tiers: checkoutTiers(),
     links,
     destinations,
     methods: [
@@ -301,14 +349,15 @@ app.post("/api/onboarding", (req, res) => {
   const brandStyle = clean(req.body?.brandStyle, 200);
   const preferredDomain = clean(req.body?.preferredDomain, 160);
   const notes = clean(req.body?.notes, 800);
-  const addonSetup = req.body?.addonSetup ? 1 : 0;
-  const addonAi = req.body?.addonAi ? 1 : 0;
+  const tier = resolveTier(req.body || {});
+  const addonSetup = tier.addonSetup;
+  const addonAi = tier.addonAi;
   const requestedPlan = clean(req.body?.paymentPlan, 20);
   const paymentPlan = ["full", "monthly_3", "weekly_12"].includes(requestedPlan) ? requestedPlan : "full";
   const requestedMethod = clean(req.body?.paymentMethod, 20);
   const paymentMethod = PAYMENT_METHODS.includes(requestedMethod) ? requestedMethod : "stripe";
-  const oneTimeTotal = 299 + (addonSetup ? 100 : 0);
-  const monthlyTotal = addonAi ? 99 : 0;
+  const oneTimeTotal = tier.price;
+  const monthlyTotal = tier.monthlyTotal;
 
   const errors = {};
   if (businessName.length < 2) errors.businessName = "Enter the business name.";
@@ -335,7 +384,7 @@ app.post("/api/onboarding", (req, res) => {
     brandStyle || null,
     preferredDomain || null,
     notes || null,
-    "Custom Website",
+    tier.name,
     addonSetup,
     addonAi,
     oneTimeTotal,
@@ -350,8 +399,11 @@ app.post("/api/onboarding", (req, res) => {
     ok: true,
     id: Number(result.lastInsertRowid),
     businessName,
+    tier: tier.id,
+    tierName: tier.name,
     oneTimeTotal,
     monthlyTotal,
+    addonAi: Boolean(addonAi),
   });
 });
 

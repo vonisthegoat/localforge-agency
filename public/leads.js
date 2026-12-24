@@ -34,9 +34,9 @@ function fillTable(target, rows, emptyMessage, columnCount) {
 }
 
 function packageLabel(order) {
-  const parts = [`$${order.one_time_total} one-time`];
-  if (order.addon_setup) parts.push("full setup");
-  if (order.addon_ai) parts.push("AI $99/mo");
+  const amount = Number(order.one_time_total).toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const parts = [order.package_base || "Package", `${amount} one-time`];
+  if (order.addon_ai) parts.push("first month of AI included; optional $99/mo after");
   return parts.join("\n");
 }
 

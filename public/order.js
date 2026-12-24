@@ -1,5 +1,3 @@
-const setupBox = document.getElementById("addon-setup");
-const aiBox = document.getElementById("addon-ai");
 const dueToday = document.getElementById("due-today");
 const dueMonthly = document.getElementById("due-monthly");
 const planAmount = document.getElementById("plan-amount");
@@ -10,6 +8,33 @@ const button = document.getElementById("checkout-btn");
 const form = document.getElementById("order-form");
 const context = document.getElementById("order-context");
 
+const TIERS = {
+  starter: {
+    id: "starter",
+    name: "Starter Website",
+    price: 49.99,
+    addonSetup: false,
+    addonAi: false,
+    linkKey: "starter",
+  },
+  pro: {
+    id: "pro",
+    name: "Pro Website + Domain & Email",
+    price: 99.99,
+    addonSetup: true,
+    addonAi: false,
+    linkKey: "starterSetup",
+  },
+  ai: {
+    id: "ai",
+    name: "Full Setup + 24/7 AI Assistant",
+    price: 149.99,
+    addonSetup: true,
+    addonAi: true,
+    linkKey: "aiSetup",
+  },
+};
+
 const query = new URLSearchParams(location.search);
 const details = {
   name: query.get("name") || "",
@@ -18,10 +43,23 @@ const details = {
   phone: query.get("phone") || "",
 };
 
-if (query.get("package") === "ai") aiBox.checked = true;
-if (query.get("setup") === "1") setupBox.checked = true;
+function resolveTierFromQuery() {
+  const requested = (query.get("tier") || query.get("package") || "").toLowerCase();
+  if (requested === "ai" || requested === "ai_setup" || requested === "full") return "ai";
+  if (requested === "pro" || requested === "starter_setup" || requested === "setup") return "pro";
+  if (query.get("setup") === "1") return requested === "ai" ? "ai" : "pro";
+  if (requested === "starter") return "starter";
+  return "starter";
+}
+
+function selectTier(tierId) {
+  const input = form.querySelector(`input[name="package"][value="${tierId}"]`);
+  if (input) input.checked = true;
+}
+
+selectTier(resolveTierFromQuery());
 if (details.name) {
-  context.textContent = `Ordering for ${details.name}${details.city ? ` in ${details.city}` : ""}. Choose the website, then add setup or the AI assistant if you want them.`;
+  context.textContent = `Ordering for ${details.name}${details.city ? ` in ${details.city}` : ""}. Choose Starter, Pro, or Full Setup with the 24/7 AI assistant.`;
 }
 
 let checkout = {
@@ -53,6 +91,11 @@ function selectedPlan() {
 
 function selectedMethod() {
   return form.querySelector('input[name="paymentMethod"]:checked')?.value || "cashapp";
+}
+
+function selectedTier() {
+  const value = form.querySelector('input[name="package"]:checked')?.value || "starter";
+  return TIERS[value] || TIERS.starter;
 }
 
 function stripeReady() {
@@ -114,19 +157,17 @@ function splitAmount(total, parts) {
 }
 
 function selectedLink() {
-  const setup = setupBox.checked;
-  const ai = aiBox.checked;
-  if (ai && setup) return checkout.links.aiSetup;
-  if (ai) return checkout.links.ai;
-  if (setup) return checkout.links.starterSetup;
-  return checkout.links.starter;
+  const tier = selectedTier();
+  const links = checkout.links || {};
+  if (tier.linkKey === "aiSetup") return links.aiSetup || "";
+  if (tier.linkKey === "starterSetup") return links.starterSetup || "";
+  return links.starter || "";
 }
 
 function renderTotal() {
-  const setup = setupBox.checked;
-  const ai = aiBox.checked;
+  const tier = selectedTier();
   const plan = selectedPlan();
-  const oneTime = 299 + (setup ? 100 : 0);
+  const oneTime = tier.price;
   let today = oneTime;
   let planLabel = "Pay in full";
   let planLine = `One-time total · ${money(oneTime)}`;
@@ -135,22 +176,25 @@ function renderTotal() {
     const split = splitAmount(oneTime, 3);
     today = split.each;
     planLabel = `${money(split.each)}/mo · 3 months`;
-    planLine = `3-month plan · ${money(split.each)}/mo for 3 months`;
+    planLine = split.each === split.last
+      ? `3-month plan · ${money(split.each)}/mo for 3 months`
+      : `3-month plan · ${money(split.each)}/mo, last payment ${money(split.last)}`;
   } else if (plan === "weekly_12") {
     const split = splitAmount(oneTime, 12);
     today = split.each;
     planLabel = `${money(split.each)}/wk · 12 weeks`;
-    planLine = `12-week plan · ${money(split.each)}/wk for 12 weeks`;
+    planLine = split.each === split.last
+      ? `12-week plan · ${money(split.each)}/wk for 12 weeks`
+      : `12-week plan · ${money(split.each)}/wk, last payment ${money(split.last)}`;
   }
 
   dueToday.textContent = money(today);
   planAmount.textContent = planLabel;
-  dueMonthly.textContent = ai ? "$99/mo" : "$0";
+  dueMonthly.textContent = tier.addonAi ? "First month included" : "$0";
   totalLines.innerHTML = `
-    <li>Custom Website · $299</li>
-    ${setup ? "<li>Full Setup + Domain &amp; Business Email · $100</li>" : ""}
+    <li>${tier.name} · ${money(oneTime)}</li>
     <li>${planLine}</li>
-    ${ai ? "<li>24/7 AI Assistant · $99/mo ongoing</li>" : ""}
+    ${tier.addonAi ? "<li>24/7 AI Assistant · first month included, optional $99/mo after</li>" : ""}
   `;
   const method = selectedMethod();
   const link = method === "stripe" ? selectedLink() : "";
@@ -168,9 +212,12 @@ function renderTotal() {
 }
 
 function onboardingUrl() {
+  const tier = selectedTier();
   const next = new URLSearchParams({
-    setup: setupBox.checked ? "1" : "0",
-    ai: aiBox.checked ? "1" : "0",
+    tier: tier.id,
+    package: tier.id,
+    setup: tier.addonSetup ? "1" : "0",
+    ai: tier.addonAi ? "1" : "0",
     plan: selectedPlan(),
     method: selectedMethod(),
     mode: selectedMethod() === "stripe" && selectedLink() ? "stripe" : methodReady(selectedMethod()) ? "direct" : "request",
@@ -182,9 +229,7 @@ function onboardingUrl() {
   return `/onboarding?${next.toString()}`;
 }
 
-setupBox.addEventListener("change", renderTotal);
-aiBox.addEventListener("change", renderTotal);
-form.querySelectorAll('input[name="paymentPlan"], input[name="paymentMethod"]').forEach((input) => {
+form.querySelectorAll('input[name="package"], input[name="paymentPlan"], input[name="paymentMethod"]').forEach((input) => {
   input.addEventListener("change", renderTotal);
 });
 
@@ -202,11 +247,14 @@ form.addEventListener("submit", (event) => {
     return;
   }
   termsError.textContent = "";
+  const tier = selectedTier();
   sessionStorage.setItem(
     "localforge-order",
     JSON.stringify({
-      setup: setupBox.checked,
-      ai: aiBox.checked,
+      tier: tier.id,
+      package: tier.id,
+      setup: tier.addonSetup,
+      ai: tier.addonAi,
       plan: selectedPlan(),
       method: selectedMethod(),
       agreed: true,
