@@ -20,7 +20,7 @@ The site listens on [http://localhost:3000](http://localhost:3000).
 - Terms: [http://localhost:3000/terms](http://localhost:3000/terms)
 - Privacy: [http://localhost:3000/privacy](http://localhost:3000/privacy)
 
-Checkout requires agreement to the Terms of Service. Checkout supports pay-in-full, a 3-month plan, and a 12-week plan. Cash App, Bitcoin, Solana, and USDC on Solana are wired with built-in payout defaults. Set `CASHAPP_HANDLE`, `BTC_ADDRESS`, `SOL_ADDRESS`, or `USDC_ADDRESS` to override those defaults. Stripe Payment Links use `STRIPE_PAYMENT_LINK_STARTER`, `STRIPE_PAYMENT_LINK_STARTER_SETUP`, `STRIPE_PAYMENT_LINK_AI`, and `STRIPE_PAYMENT_LINK_AI_SETUP`. Venmo, Zelle, and PayPal use `VENMO_HANDLE`, `ZELLE_HANDLE`, and `PAYPAL_HANDLE`. Methods without a link or handle stay available on request.
+Checkout requires agreement to the Terms of Service. Checkout supports pay-in-full, a 3-month plan, and a 12-week plan. Cash App, Bitcoin, Solana, and USDC on Solana are wired with built-in payout defaults. Set `CASHAPP_HANDLE`, `BTC_ADDRESS`, `SOL_ADDRESS`, or `USDC_ADDRESS` to override those defaults. Packages are Starter Website $49.99, Pro Website + Domain & Email $99.99, and Full Setup + 24/7 AI Assistant $149.99, with optional $99/mo AI after the included first month. Stripe Payment Links use `STRIPE_PAYMENT_LINK_STARTER`, `STRIPE_PAYMENT_LINK_STARTER_SETUP`, and `STRIPE_PAYMENT_LINK_AI_SETUP`. Venmo, Zelle, and PayPal use `VENMO_HANDLE`, `ZELLE_HANDLE`, and `PAYPAL_HANDLE`. Methods without a link or handle stay available on request.
 
 ## Leads
 

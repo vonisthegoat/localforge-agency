@@ -620,10 +620,16 @@ h3 {
 
 .price-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--white);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
+}
+
+.price-card .btn {
+  margin-top: auto;
 }
 
 .price-card.is-popular {
@@ -1045,8 +1051,7 @@ th {
   }
 
   .hero-grid,
-  .demo-grid,
-  .pricing-grid {
+  .demo-grid {
     grid-template-columns: 1.1fr 0.9fr;
     align-items: start;
   }
@@ -1061,7 +1066,6 @@ th {
     text-align: right;
   }
 
-  .pricing-grid,
   .preview-services,
   .preview-reviews,
   .steps,
@@ -1094,6 +1098,11 @@ th {
   .hero-grid {
     grid-template-columns: 1.15fr 0.85fr;
     align-items: center;
+  }
+
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: stretch;
   }
 }
 

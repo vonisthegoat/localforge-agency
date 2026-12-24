@@ -1,11 +1,11 @@
 const FACTS = {
-  starter: "Starter Website is $299 one-time. It includes a custom mobile-first website, click-to-call buttons, a quote request form, Google Business profile optimization, and 48-hour delivery.",
-  setup: "Full Setup + Business Email is an optional +$100 one-time add-on, so Starter + Full Setup is $399. It connects their custom domain, links their Google Business profile, and sets up a branded business email like info@theirbusiness.com.",
-  ai: "The 24/7 AI Assistant is +$99/mo, usually added to the $299 website setup. Starter + AI is $299 + $99/mo, and All-In (Website + Full Setup + Domain & Email + 24/7 AI Assistant) is $399 + $99/mo. It replies to quote requests, manages customer emails, books estimates, and handles ongoing website updates.",
+  starter: "Starter Website is $49.99 one-time. It includes a custom mobile-ready website for your business, click-to-call, services, reviews, an instant quote/booking form, and delivery live in 48 hours.",
+  setup: "Pro Website + Domain & Email is $99.99 one-time. It includes everything in Starter plus custom .com domain setup, professional business email, and a Google Business link.",
+  ai: "Full Setup + 24/7 AI Assistant is $149.99 one-time. It includes everything in Pro plus a 24/7 AI chat assistant installed on the site. The first month of AI is included; after that the assistant is optional at $99/mo. It replies to quote requests, manages customer emails, books estimates, and handles ongoing website updates.",
   delivery: "LocalForge launches a finished site in 48 hours after the order and setup details are in.",
-  payment: "Cash App, Bitcoin, Solana, and USDC on Solana are ready at checkout. The Cash App handle and wallet addresses are shown on /order. Card, Apple Pay, Google Pay, Klarna, Afterpay, Venmo, Zelle, and PayPal are available on request. You can pay the one-time website cost in full, split it into 3 monthly payments, or split it into 12 weekly payments over 3 months. On a $299 site that is about $100/mo or about $25/wk; with the $100 setup ($399) it is $133/mo or about $33/wk. The $99/mo AI assistant stays a separate ongoing monthly add-on.",
+  payment: "Cash App, Bitcoin, Solana, and USDC on Solana are ready at checkout. The Cash App handle and wallet addresses are shown on /order. Card, Apple Pay, Google Pay, Klarna, Afterpay, Venmo, Zelle, and PayPal are available on request. You can pay the one-time package cost in full, split it into 3 monthly payments, or split it into 12 weekly payments over 3 months. On the $49.99 Starter site that is about $16.66/mo or about $4.16/wk; on the $99.99 Pro package it is $33.33/mo or about $8.33/wk; on the $149.99 Full Setup + 24/7 AI Assistant package it is about $50/mo or about $12.50/wk. After the included first month, the AI assistant is optional at $99/mo.",
   preview: "Anyone can preview a site at /demo by entering a business name, type of business, and city. Phone is optional. Devon can also text a direct preview link.",
-  order: "Order Now opens /order. Choose the $299 website, optionally add the $100 full setup ($399 together), and optionally add the $99/mo AI assistant. Then complete onboarding details.",
+  order: "Order Now opens /order. Choose Starter Website at $49.99, Pro Website + Domain & Email at $99.99, or Full Setup + 24/7 AI Assistant at $149.99. The AI package includes the first month of AI; after that it is optional at $99/mo. Then complete onboarding details.",
 };
 
 const QUICK_REPLIES = [
@@ -59,9 +59,10 @@ function localAnswer(message) {
     "pricing",
     "package",
     "starter",
-    "299",
-    "399",
-    "100",
+    "pro",
+    "49.99",
+    "99.99",
+    "149.99",
     "99",
     "email",
     "domain",
@@ -105,17 +106,17 @@ function localAnswer(message) {
   if (includesAny(text, ["payment", "pay", "stripe", "klarna", "afterpay", "apple pay", "google pay", "cash app", "card", "payment plan", "3 month", "3-month", "weekly", "installment", "venmo", "zelle", "paypal", "bitcoin", "btc", "solana", "usdc", "crypto"])) {
     return { reply: FACTS.payment + " You can start at /order.", chips: ["See pricing", "Order now", "Preview my site"], intent: "payment" };
   }
-  if (includesAny(text, ["ai assistant", "how does the ai", "$99", "99/mo", "quote request", "customer email", "books estimate", "ongoing update", "24/7", "24-7"])) {
+  if (includesAny(text, ["ai assistant", "how does the ai", "$99", "99/mo", "quote request", "customer email", "books estimate", "ongoing update", "24/7", "24-7", "149.99"])) {
     return {
       reply: FACTS.ai + " It is built for local businesses, so after-hours quote requests still get a reply while the owner is on a job.",
       chips: ["See pricing", "Payment methods", "Order now"],
       intent: "ai",
     };
   }
-  if (includesAny(text, ["$100", "+$100", "399", "full setup", "business email", "custom domain", "domain", "info@"])) {
-    return { reply: FACTS.setup + " You can add it on the order page with either website package.", chips: ["See pricing", "Order now"], intent: "setup" };
+  if (includesAny(text, ["99.99", "pro website", "full setup", "business email", "custom domain", "domain", "info@"])) {
+    return { reply: FACTS.setup + " Choose Pro on the order page, or Full Setup if you also want the 24/7 AI assistant.", chips: ["See pricing", "Order now"], intent: "setup" };
   }
-  if (includesAny(text, ["pricing", "price", "package", "starter", "299", "how much", "cost", "see pricing"])) {
+  if (includesAny(text, ["pricing", "price", "package", "starter", "49.99", "how much", "cost", "see pricing"])) {
     return {
       reply: `${FACTS.starter} ${FACTS.setup} ${FACTS.ai}`,
       chips: ["How does the AI assistant work?", "Payment methods", "Order now"],
@@ -133,7 +134,7 @@ function localAnswer(message) {
   }
   if (includesAny(text, ["hello", "hi", "hey", "help"])) {
     return {
-      reply: "Hi, I’m the LocalForge assistant. I can explain the $299 website, the $100 full setup add-on ($399 together), the $99/mo AI assistant, 48-hour delivery, payment options, and how to preview or order.",
+      reply: "Hi, I’m the LocalForge assistant. I can explain the $49.99 Starter Website, the $99.99 Pro Website + Domain & Email package, the $149.99 Full Setup + 24/7 AI Assistant package, optional $99/mo AI after the first month, 48-hour delivery, payment options, and how to preview or order.",
       chips: QUICK_REPLIES,
       intent: "greeting",
     };
@@ -148,7 +149,7 @@ function localAnswer(message) {
   }
 
   return {
-    reply: "LocalForge builds custom websites and AI assistants for local service businesses. Starter is $299, full setup and business email is +$100 ($399 together), and the AI assistant is +$99/mo. Sites launch in 48 hours. You can preview a site at /demo or order at /order.",
+    reply: "LocalForge builds custom websites and AI assistants for local service businesses. Starter Website is $49.99, Pro Website + Domain & Email is $99.99, and Full Setup + 24/7 AI Assistant is $149.99 with the first month of AI included and optional $99/mo after. Sites launch in 48 hours. You can preview a site at /demo or order at /order.",
     chips: QUICK_REPLIES,
     intent: "general",
   };
@@ -169,7 +170,7 @@ async function remoteAnswer(message, history) {
     {
       role: "system",
       content:
-        "You are the LocalForge Web & AI assistant for Devon Johnson. Only answer questions about LocalForge packages and local business websites. Packages: Starter Website $299 one-time; optional Full Setup + Business Email +$100 one-time (custom domain, Google Business profile, branded email like info@theirbusiness.com), so Starter + Full Setup is $399; optional 24/7 AI Assistant +$99/mo (replies to quote requests, manages customer emails, books estimates, ongoing website updates). Starter + AI is $299 + $99/mo. All-In (Website + Full Setup + Domain & Email + 24/7 AI Assistant) is $399 + $99/mo. Delivery is 48 hours. Payments are online only. Cash App, Bitcoin, Solana, and USDC on Solana are ready at checkout, and the handle and wallet addresses are on /order. Card, Apple Pay, Google Pay, Klarna, Afterpay, Venmo, Zelle, and PayPal are available on request. Do not offer in-person cash. Payment plans for the one-time website/setup cost: pay in full, 3 monthly payments, or 12 weekly payments over 3 months. The $99/mo AI assistant is a separate ongoing add-on. Preview is /demo. Order is /order. If a question is off-topic, politely decline and steer back to LocalForge. Keep answers short and practical.",
+        "You are the LocalForge Web & AI assistant for Devon Johnson. Only answer questions about LocalForge packages and local business websites. Packages: Starter Website $49.99 one-time (custom mobile-ready website, click-to-call, services, reviews, instant quote/booking form, delivered live in 48 hours); Pro Website + Domain & Email $99.99 one-time (everything in Starter plus custom .com domain setup, professional business email, and Google Business link); Full Setup + 24/7 AI Assistant $149.99 one-time (everything in Pro plus a 24/7 AI chat assistant installed on the site; first month of AI included; optional $99/mo after). Delivery is 48 hours. Payments are online only. Cash App, Bitcoin, Solana, and USDC on Solana are ready at checkout, and the handle and wallet addresses are on /order. Card, Apple Pay, Google Pay, Klarna, Afterpay, Venmo, Zelle, and PayPal are available on request. Do not offer in-person cash. Payment plans for the one-time package cost: pay in full, 3 monthly payments, or 12 weekly payments over 3 months. After the included first month, the AI assistant is optional at $99/mo. Preview is /demo. Order is /order. If a question is off-topic, politely decline and steer back to LocalForge. Keep answers short and practical.",
     },
     ...history.slice(-6),
     { role: "user", content: message },

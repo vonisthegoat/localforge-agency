@@ -4,13 +4,34 @@ const statusEl = document.getElementById("onboarding-status");
 const summary = document.getElementById("onboarding-summary");
 const query = new URLSearchParams(location.search);
 
+const TIERS = {
+  starter: { id: "starter", name: "Starter Website", price: 49.99, addonSetup: false, addonAi: false },
+  pro: { id: "pro", name: "Pro Website + Domain & Email", price: 99.99, addonSetup: true, addonAi: false },
+  ai: { id: "ai", name: "Full Setup + 24/7 AI Assistant", price: 149.99, addonSetup: true, addonAi: true },
+};
+
 const savedOrder = JSON.parse(sessionStorage.getItem("localforge-order") || "{}");
 const planParam = query.get("plan") || savedOrder.plan || "full";
 const methodParam = query.get("method") || savedOrder.method || "stripe";
 const allowedMethods = ["stripe", "cashapp", "venmo", "zelle", "paypal", "btc", "sol", "usdc"];
+
+function resolveTier() {
+  const requested = (query.get("tier") || query.get("package") || savedOrder.tier || savedOrder.package || "").toLowerCase();
+  if (requested === "ai" || requested === "ai_setup" || requested === "full") return TIERS.ai;
+  if (requested === "pro" || requested === "starter_setup" || requested === "setup") return TIERS.pro;
+  if (requested === "starter" && query.get("setup") !== "1" && savedOrder.setup !== true) return TIERS.starter;
+  const setup = query.has("setup") ? query.get("setup") === "1" : savedOrder.setup === true;
+  const ai = query.has("ai") ? query.get("ai") === "1" : savedOrder.ai === true;
+  if (ai || query.get("package") === "ai") return TIERS.ai;
+  if (setup || query.get("setup") === "1") return TIERS.pro;
+  return TIERS.starter;
+}
+
+const tier = resolveTier();
 const selection = {
-  addonSetup: query.has("setup") ? query.get("setup") === "1" : savedOrder.setup === true,
-  addonAi: query.has("ai") ? query.get("ai") === "1" : savedOrder.ai === true,
+  tier: tier.id,
+  addonSetup: tier.addonSetup,
+  addonAi: tier.addonAi,
   paymentPlan: ["full", "monthly_3", "weekly_12"].includes(planParam) ? planParam : "full",
   paymentMethod: allowedMethods.includes(methodParam) ? methodParam : "stripe",
   checkoutMode: query.get("mode") === "stripe" ? "stripe" : query.get("mode") === "request" ? "request" : "direct",
@@ -33,22 +54,25 @@ const planLabels = {
   weekly_12: "12-Week Plan (Weekly)",
 };
 
+function money(amount) {
+  return Number(amount).toLocaleString("en-US", { style: "currency", currency: "USD" });
+}
+
 if (query.get("name")) document.getElementById("businessName").value = query.get("name");
 if (query.get("phone")) document.getElementById("phone").value = query.get("phone");
 if (query.get("city")) document.getElementById("city").value = query.get("city");
 if (query.get("trade")) document.getElementById("tradeServices").value = query.get("trade");
 if (savedOrder.agreed) document.getElementById("agree-terms").checked = true;
 
-const today = 299 + (selection.addonSetup ? 100 : 0);
-const monthly = selection.addonAi ? " + $99/mo" : "";
-summary.textContent = `Selected: Custom Website${selection.addonSetup ? " + Full Setup" : ""}${selection.addonAi ? " + AI Assistant" : ""}. Payment plan: ${planLabels[selection.paymentPlan]}. Payment method: ${methodLabels[selection.paymentMethod]}. One-time total $${today}${monthly}. We’ll use these details to launch the site in 48 hours.`;
+const monthly = selection.addonAi ? " First month of AI is included; optional $99/mo after." : "";
+summary.textContent = `Selected: ${tier.name}. Payment plan: ${planLabels[selection.paymentPlan]}. Payment method: ${methodLabels[selection.paymentMethod]}. One-time total ${money(tier.price)}.${monthly} We’ll use these details to launch the site in 48 hours.`;
 
 function paymentInstructions(method, checkout) {
   const dest = checkout.destinations || {};
   const pending = "This method is available on request. We’ll send payment instructions and the amount next.";
   if (method === "stripe") {
     const links = checkout.links || {};
-    const hasLink = Boolean(links.starter || links.starterSetup || links.ai || links.aiSetup);
+    const hasLink = Boolean(links.starter || links.starterSetup || links.aiSetup);
     return hasLink ? "If you still need to pay, use the Stripe link for card, Apple Pay, Google Pay, Klarna, or Afterpay." : `Card, Apple Pay, Google Pay, Klarna, and Afterpay are available on request. ${pending}`;
   }
   if (method === "cashapp") return dest.cashapp ? `Pay with Cash App to ${dest.cashapp} and include your business name.` : `Cash App: ${pending}`;
@@ -85,6 +109,8 @@ form.addEventListener("submit", async (event) => {
   const data = Object.fromEntries(new FormData(form).entries());
   const payload = {
     ...data,
+    tier: selection.tier,
+    package: selection.tier,
     addonSetup: selection.addonSetup,
     addonAi: selection.addonAi,
     paymentPlan: selection.paymentPlan,
@@ -111,7 +137,7 @@ form.addEventListener("submit", async (event) => {
     document.getElementById("success-title").textContent = `Setup saved for ${result.businessName}.`;
     const checkout = await fetch("/api/checkout").then((response) => response.json()).catch(() => ({}));
     document.getElementById("success-copy").textContent =
-      `We have the details for the $${result.oneTimeTotal} website${result.monthlyTotal ? " and $99/mo AI assistant" : ""}. ${paymentInstructions(selection.paymentMethod, checkout)} Launch target is 48 hours.`;
+      `We have the details for ${result.tierName || tier.name} at ${money(result.oneTimeTotal)}${result.addonAi || selection.addonAi ? ". First month of AI is included; optional $99/mo after" : ""}. ${paymentInstructions(selection.paymentMethod, checkout)} Launch target is 48 hours.`;
   } catch (error) {
     statusEl.textContent = error.message || "Something went wrong. Please try again.";
   }
